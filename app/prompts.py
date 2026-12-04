@@ -47,7 +47,7 @@ def format_context(chunks: list[dict]) -> str:
 
 
 def build_messages(question: str, retrieved_chunks: list[dict], history: list[dict],
-                   context: QueryContext, today: date) -> list[dict]:
+                   context: QueryContext, today: date, guidance: str | None = None) -> list[dict]:
     profile = []
     if context.grade is not None:
         profile.append(f"класс {context.grade}")
@@ -58,6 +58,8 @@ def build_messages(question: str, retrieved_chunks: list[dict], history: list[di
     system = SYSTEM + f"\n\nСегодня: {today.isoformat()} (Новосибирская область)."
     if profile:
         system += "\nИз диалога предположительно известно: " + "; ".join(profile)
+    if guidance:
+        system += "\n\nРекомендация диалогового маршрута: " + guidance
     system += "\n\n<knowledge>\n" + format_context(retrieved_chunks) + "\n</knowledge>"
     # Keep a bounded recent dialogue; do not include old sources from previous turns.
     recent = [

@@ -21,11 +21,11 @@ def get_secret(name: str, default: str | None = None) -> str | None:
 
 
 def generate_rag_answer(question: str, retrieved_chunks: list[dict],
-                        history: list[dict], context: QueryContext, today: date) -> str:
+                        history: list[dict], context: QueryContext, today: date, guidance: str | None = None) -> str:
     token = get_secret("HF_TOKEN")
     if not token:
         return "Сейчас я не могу сформулировать ответ: языковая модель не подключена. Ниже есть подходящие материалы для самостоятельной проверки."
-    messages = build_messages(question, retrieved_chunks, history, context, today)
+    messages = build_messages(question, retrieved_chunks, history, context, today, guidance=guidance)
     try:
         client = InferenceClient(token=token, timeout=60)
         response = client.chat.completions.create(
