@@ -1,212 +1,149 @@
+from datetime import date
+import json
+import os
 from pathlib import Path
 import re
-from typing import List, Dict, Any
+from typing import Any
+from zoneinfo import ZoneInfo
+from datetime import datetime
 
 import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-
-MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-
-
-SKIP_SECTION_PREFIXES = (
-    "14. Как ассистент",
-    "15. Когда ассистент",
-    "16. Источники",
-)
+DEFAULT_MODEL = "intfloat/multilingual-e5-small"
+BASELINE_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
-def load_markdown_documents(docs_dir: Path) -> List[Dict[str, str]]:
-    documents = []
+def local_today() -> date:
+    return datetime.now(ZoneInfo("Asia/Novosibirsk")).date()
 
-    for file_path in docs_dir.glob("*.md"):
-        text = file_path.read_text(encoding="utf-8")
-        documents.append(
-            {
-                "source": file_path.name,
-                "text": text,
-            }
-        )
 
+def load_markdown_documents(docs_dir: Path) -> list[dict]:
+    documents = [
+        {"source": path.name, "text": path.read_text(encoding="utf-8")}
+        for path in sorted(docs_dir.glob("*.md"))
+    ]
+    if not documents:
+        raise FileNotFoundError(f"В {docs_dir} нет Markdown-документов")
     return documents
 
 
-def tokenize(text: str) -> set[str]:
-    """
-    Простая токенизация для keyword-части поиска.
-    Нужна, чтобы лучше находить короткие вопросы и числа.
-    """
-    return set(re.findall(r"[a-zа-яё0-9]{2,}", text.lower()))
-
-
-def split_markdown_by_sections(
-    text: str,
-    source: str,
-) -> List[Dict[str, Any]]:
-    """
-    Делит markdown-документ по заголовкам второго уровня: ## ...
-    Каждый раздел становится отдельным chunk.
-    """
-    lines = text.splitlines()
-
-    sections = []
-    current_title = None
-    current_lines = []
-
-    for line in lines:
-        if line.startswith("## "):
-            if current_title and current_lines:
-                sections.append(
-                    {
-                        "title": current_title,
-                        "text": "\n".join(current_lines).strip(),
-                    }
-                )
-
-            current_title = line.replace("## ", "").strip()
-            current_lines = [line]
-        else:
-            if current_title:
-                current_lines.append(line)
-
-    if current_title and current_lines:
-        sections.append(
-            {
-                "title": current_title,
-                "text": "\n".join(current_lines).strip(),
-            }
-        )
-
+def build_chunks(documents: list[dict]) -> list[dict]:
     chunks = []
-
-    for section in sections:
-        title = section["title"]
-
-        if title.startswith(SKIP_SECTION_PREFIXES):
-            continue
-
-        chunks.append(
-            {
-                "source": source,
-                "title": title,
-                "text": section["text"],
-            }
-        )
-
+    ids = set()
+    for doc in documents:
+        for section in re.split(r"^##\s+", doc["text"], flags=re.MULTILINE)[1:]:
+            title, _, rest = section.partition("\n")
+            match = re.match(r"\s*<!--\s*(\{.*?\})\s*-->", rest, flags=re.DOTALL)
+            if not match:
+                raise ValueError(f"У раздела {title} нет метаданных")
+            meta = json.loads(match.group(1))
+            for key in ("id", "source_url", "scope", "season", "checked_at"):
+                if not meta.get(key):
+                    raise ValueError(f"{title}: нет поля {key}")
+            if meta["id"] in ids:
+                raise ValueError(f"Повторный id: {meta['id']}")
+            ids.add(meta["id"])
+            chunks.append({
+                **meta, "chunk_id": meta["id"], "source": doc["source"],
+                "title": title.strip(), "text": rest[match.end():].strip(),
+            })
+    if not chunks:
+        raise ValueError("База знаний пуста")
     return chunks
 
 
-def build_chunks(documents: List[Dict[str, str]]) -> List[Dict[str, Any]]:
-    all_chunks = []
-
-    for document in documents:
-        chunks = split_markdown_by_sections(
-            text=document["text"],
-            source=document["source"],
-        )
-
-        for chunk in chunks:
-            chunk["chunk_id"] = len(all_chunks)
-            all_chunks.append(chunk)
-
-    return all_chunks
+def active_on(chunk: dict, today: date) -> bool:
+    # Date-specific announcements disappear from current retrieval when the event ends.
+    return not chunk.get("valid_until") or today <= date.fromisoformat(chunk["valid_until"])
 
 
-def build_vector_store(docs_dir: Path) -> Dict[str, Any]:
-    documents = load_markdown_documents(docs_dir)
-
-    if not documents:
-        raise FileNotFoundError(
-            f"В папке {docs_dir} не найдено markdown-файлов."
-        )
-
-    chunks = build_chunks(documents)
-
-    texts_for_embedding = [
-        f"{chunk['title']}\n\n{chunk['text']}"
-        for chunk in chunks
-    ]
-    from sentence_transformers import SentenceTransformer
-
-    model = SentenceTransformer(MODEL_NAME)
-
-    embeddings = model.encode(
-        texts_for_embedding,
-        normalize_embeddings=True,
-        show_progress_bar=True,
-    )
-
-    return {
-        "model": model,
-        "chunks": chunks,
-        "embeddings": np.array(embeddings),
-    }
+def event_status(chunk: dict, today: date) -> str:
+    deadline = chunk.get("registration_deadline")
+    if not deadline:
+        return ""
+    if today <= date.fromisoformat(deadline):
+        return "Приём заявок открыт по этому анонсу"
+    if chunk.get("event_start") and today < date.fromisoformat(chunk["event_start"]):
+        return "Приём заявок завершён, мероприятие ещё не началось"
+    if active_on(chunk, today):
+        return "Мероприятие идёт, приём заявок завершён"
+    return "Мероприятие завершено"
 
 
-def keyword_score(query: str, chunk: Dict[str, Any]) -> float:
-    """
-    Небольшая keyword-добавка к semantic search.
-    Помогает вопросам вроде:
-    - "Какие есть направления?"
-    - "Мне 20"
-    - "7 класс"
-    """
-    query_tokens = tokenize(query)
-
-    if not query_tokens:
-        return 0.0
-
-    title_tokens = tokenize(chunk["title"])
-    text_tokens = tokenize(chunk["text"])
-
-    title_overlap = len(query_tokens & title_tokens) / len(query_tokens)
-    text_overlap = len(query_tokens & text_tokens) / len(query_tokens)
-
-    return min(1.0, 0.6 * title_overlap + 0.4 * text_overlap)
+def embedding_input(text: str, model_name: str, query: bool = False) -> str:
+    if "e5" in model_name.lower():
+        return ("query: " if query else "passage: ") + text
+    return text
 
 
-def retrieve_relevant_chunks(
-    query: str,
-    vector_store: Dict[str, Any],
-    top_k: int = 3,
-) -> List[Dict[str, Any]]:
-    model = vector_store["model"]
+def build_vector_store(docs_dir: Path, model_name: str | None = None,
+                       model: Any = None, dense: bool = True) -> dict:
+    chunks = build_chunks(load_markdown_documents(docs_dir))
+    texts = [f"{c['title']}\n{c['text']}" for c in chunks]
+    vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
+    lexical = vectorizer.fit_transform(texts)
+    model_name = model_name or os.getenv("RAG_EMBEDDING_MODEL", DEFAULT_MODEL)
+    embeddings = None
+    if dense:
+        if model is None:
+            from sentence_transformers import SentenceTransformer
+            model = SentenceTransformer(model_name)
+        embeddings = np.asarray(model.encode(
+            [embedding_input(t, model_name) for t in texts],
+            normalize_embeddings=True, show_progress_bar=False,
+        ))
+    return {"chunks": chunks, "model": model, "model_name": model_name,
+            "embeddings": embeddings, "vectorizer": vectorizer, "lexical": lexical}
+
+
+def retrieve_relevant_chunks(query: str, vector_store: dict, top_k: int = 4,
+                             mode: str = "hybrid", semantic_weight: float = 0.75,
+                             scope: str | None = None, today: date | None = None,
+                             required_ids: tuple[str, ...] = ()) -> list[dict]:
+    if mode not in {"hybrid", "dense", "lexical"}:
+        raise ValueError(f"Неизвестный режим: {mode}")
+    if not 0 <= semantic_weight <= 1:
+        raise ValueError("semantic_weight должен быть между 0 и 1")
+    if top_k <= 0 or not query.strip():
+        return []
+    today = today or local_today()
     chunks = vector_store["chunks"]
-    embeddings = vector_store["embeddings"]
-
-    query_embedding = model.encode(
-        [query],
-        normalize_embeddings=True,
-    )
-
-    semantic_scores = cosine_similarity(query_embedding, embeddings)[0]
-
-    final_scores = []
-
-    for index, chunk in enumerate(chunks):
-        semantic = float(semantic_scores[index])
-        keyword = keyword_score(query, chunk)
-
-        final = 0.75 * semantic + 0.25 * keyword
-        final_scores.append(final)
-
-    top_indices = np.argsort(final_scores)[::-1][:top_k]
-
-    results = []
-
-    for index in top_indices:
-        chunk = chunks[index]
-
-        results.append(
-            {
-                "source": chunk["source"],
-                "title": chunk["title"],
-                "chunk_id": chunk["chunk_id"],
-                "text": chunk["text"],
-                "score": float(final_scores[index]),
-                "semantic_score": float(semantic_scores[index]),
-                "keyword_score": float(keyword_score(query, chunk)),
-            }
+    lexical = cosine_similarity(
+        vector_store["vectorizer"].transform([query]), vector_store["lexical"]
+    )[0]
+    semantic = np.zeros(len(chunks))
+    if mode != "lexical":
+        if vector_store["embeddings"] is None:
+            raise ValueError("Для dense/hybrid нужен энкодер")
+        query_embedding = vector_store["model"].encode(
+            [embedding_input(query, vector_store["model_name"], query=True)],
+            normalize_embeddings=True, show_progress_bar=False,
         )
+        semantic = cosine_similarity(query_embedding, vector_store["embeddings"])[0]
+    if mode == "lexical":
+        scores = lexical
+    elif mode == "dense":
+        scores = semantic
+    else:
+        scores = semantic_weight * semantic + (1 - semantic_weight) * lexical
 
-    return results
+    allowed = [
+        i for i,c in enumerate(chunks)
+        if active_on(c, today) and (scope not in {"bv","pro"} or c["scope"] in {scope,"both"})
+        and (mode != "lexical" or scores[i] > 0)
+    ]
+    ranked = sorted(allowed, key=lambda i: (-scores[i], chunks[i]["chunk_id"]))
+    # Explicit contextual rules add relevant verified cards; preserve pure ranking
+    # when required_ids is empty, e.g. for retrieval experiments.
+    eligible = {c["id"]: i for i,c in enumerate(chunks) if active_on(c, today)
+                and (scope not in {"bv","pro"} or c["scope"] in {scope,"both"})}
+    pinned = [eligible[k] for k in required_ids if k in eligible]
+    ranked = pinned + [i for i in ranked if i not in pinned]
+    return [
+        {**chunks[i], "score": float(scores[i]), "semantic_score": float(semantic[i]),
+         "keyword_score": float(lexical[i]), "event_status": event_status(chunks[i], today),
+         "routed": i in pinned}
+        for i in ranked[:top_k]
+    ]

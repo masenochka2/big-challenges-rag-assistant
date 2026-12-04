@@ -1,24 +1,17 @@
 from pathlib import Path
-from typing import Optional
+import os
 
 import streamlit as st
 
-from rag import build_vector_store, retrieve_relevant_chunks
+from conversation import GREETING, build_query_context
+from config import EXAMPLE_QUESTIONS, WELCOME
 from llm import generate_rag_answer
-from config import ASSISTANT_CONFIG, EXAMPLE_QUESTIONS
+from rag import build_vector_store, local_today, retrieve_relevant_chunks
 
+DOCS_DIR = Path(__file__).resolve().parents[1] / "data" / "raw_docs"
+TOP_K = 4
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DOCS_DIR = PROJECT_ROOT / "data" / "raw_docs"
-
-MIN_RETRIEVAL_SCORE = 0.18
-TOP_K = 3
-
-
-st.set_page_config(
-    page_title="БВ Помощник",
-    layout="centered",
-)
+st.set_page_config(page_title="БВ Помощник", layout="centered")
 
 
 @st.cache_resource(show_spinner=False)
@@ -26,217 +19,108 @@ def load_vector_store():
     return build_vector_store(DOCS_DIR)
 
 
-def build_retrieval_query(
-    current_question: str,
-    previous_question: Optional[str],
-) -> str:
-
-    # Для коротких уточнений используем предыдущий вопрос как контекст.
-    if not previous_question:
-        return current_question
-
-    question_lower = current_question.lower().strip()
-
-    follow_up_starts = (
-        "а если",
-        "а можно",
-        "а мне",
-        "а для",
-        "а когда",
-        "а где",
-        "а какие",
-        "а что",
-        "это",
-        "тогда",
-    )
-
-    is_short_question = len(current_question.split()) <= 5
-    is_follow_up = question_lower.startswith(follow_up_starts)
-
-    if is_short_question or is_follow_up:
-        return f"{previous_question}\n{current_question}"
-
-    return current_question
+@st.cache_resource(show_spinner=False)
+def load_lexical_store():
+    return build_vector_store(DOCS_DIR, dense=False)
 
 
-def get_previous_user_question() -> Optional[str]:
-    previous_questions = [
-        message["content"]
-        for message in st.session_state.messages
-        if message["role"] == "user"
-    ]
-
-    if not previous_questions:
-        return None
-
-    return previous_questions[-1]
-
-
-def clean_source_text(text: str) -> str:
-    lines = text.strip().splitlines()
-
-    if lines and lines[0].startswith("## "):
-        lines = lines[1:]
-
-    cleaned_text = "\n".join(lines).strip()
-
-    return cleaned_text
-
-
-def render_sources(results) -> None:
+def render_sources(results: list[dict]) -> None:
     if not results:
         return
-
-    with st.expander("Источники"):
-        st.caption(
-            "Фрагменты базы знаний, на которые опирался ответ."
-        )
-
-        for index, result in enumerate(results, start=1):
-            title = result.get("title", "Раздел базы знаний")
-            source_text = clean_source_text(result.get("text", ""))
-
-            st.markdown(f"**{index}. {title}**")
-
-            if source_text:
-                st.markdown(source_text)
-            else:
-                st.markdown("Текст источника не найден.")
-
-            if index != len(results):
+    with st.expander("Материалы и официальные источники"):
+        st.caption("Фрагменты, найденные для ответа. Номер соответствует ссылке в тексте.")
+        for i, result in enumerate(results, 1):
+            st.markdown(f"**[{i}] {result['title']}**")
+            season = result["season"] if result["season"] != "common" else "Общая информация"
+            st.caption(f"Сезон: {season} · проверено {result['checked_at']}")
+            if result.get("event_status"):
+                st.caption(result["event_status"])
+            st.markdown(result["text"])
+            st.markdown(f"[Официальный источник]({result['source_url']})")
+            if result.get("related_source_url"):
+                st.markdown(f"[Дополнительный материал]({result['related_source_url']})")
+            if i < len(results):
                 st.divider()
 
 
 def process_question(question: str) -> None:
-    previous_question = get_previous_user_question()
-
-    retrieval_query = build_retrieval_query(
-        current_question=question,
-        previous_question=previous_question,
-    )
-
-    st.session_state.messages.append(
-        {
-            "role": "user",
-            "content": question,
-        }
-    )
-
-    with st.spinner("Ищу информацию..."):
-        vector_store = load_vector_store()
-
-        results = retrieve_relevant_chunks(
-            query=retrieval_query,
-            vector_store=vector_store,
-            top_k=TOP_K,
-        )
-
-    if not results or results[0]["score"] < MIN_RETRIEVAL_SCORE:
-        assistant_message = (
-            "Я не нашёл достаточно точной информации в базе знаний, "
-            "чтобы уверенно ответить. Лучше проверить официальный сайт конкурса "
-            "или уточнить вопрос у координатора."
-        )
+    history = st.session_state.messages.copy()
+    st.session_state.messages.append({"role":"user","content":question})
+    today = local_today()
+    context = build_query_context(question, history)
+    results = []
+    fallback = False
+    if GREETING.fullmatch(question.strip()):
+        answer = WELCOME
     else:
-        with st.spinner("Готовлю ответ..."):
-            assistant_message = generate_rag_answer(
-                question=question,
-                retrieved_chunks=results,
-                coordinator_settings=ASSISTANT_CONFIG,
+        with st.spinner("Подбираю информацию..."):
+            try:
+                vector_store = load_vector_store()
+                mode = "hybrid"
+            except Exception:
+                vector_store = load_lexical_store()
+                mode = "lexical"
+                fallback = True
+            results = retrieve_relevant_chunks(
+                context.query, vector_store, top_k=TOP_K, mode=mode,
+                scope=context.scope, today=today, required_ids=context.required_ids,
             )
-
-    st.session_state.messages.append(
-        {
-            "role": "assistant",
-            "content": assistant_message,
-            "results": results,
-        }
-    )
+        # The threshold is optional until the new retrieval is calibrated
+        # on held-out labels. It is not a probability.
+        threshold = os.getenv("RAG_MIN_SCORE")
+        if threshold and results and mode == "hybrid" and not any(r["routed"] for r in results) and max(r["score"] for r in results) < float(threshold):
+            results = []
+        with st.spinner("Готовлю ответ..."):
+            answer = generate_rag_answer(question, results, history, context, today)
+    st.session_state.messages.append({
+        "role":"assistant","content":answer,"results":results,"fallback":fallback,
+    })
 
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-
 st.title("БВ Помощник")
-
-st.caption(
-    "Помощник по конкурсу «Большие вызовы» в Новосибирской области"
-)
-
+st.caption("Твой маршрут в мир научно-технологических проектов · Новосибирская область")
 tab_chat, tab_about = st.tabs(["Чат", "О проекте"])
 
-
 with tab_chat:
-    st.markdown(
-        """
-        Задайте вопрос о конкурсе. Помощник найдёт информацию в базе знаний,
-        ответит простым языком и покажет источники.
-        """
-    )
-
-    st.info(
-        "Помощник не заменяет официальный сайт конкурса. "
-        "Актуальные сроки, регистрацию и требования лучше проверять на официальных ресурсах."
-    )
-
-    st.markdown("### Быстрые вопросы")
-
-    columns = st.columns(2)
+    st.markdown(WELCOME)
+    st.caption("Справочный помощник, не официальный источник. Точные правила и сроки проверяй по ссылкам.")
     selected_question = None
-
-    for index, example_question in enumerate(EXAMPLE_QUESTIONS):
-        with columns[index % 2]:
-            if st.button(example_question, use_container_width=True):
-                selected_question = example_question
-
-    if st.session_state.messages:
-        st.divider()
-
-        if st.button("Очистить чат"):
-            st.session_state.messages = []
-            st.rerun()
+    if not st.session_state.messages:
+        st.markdown("**С чего начнём?**")
+        for i, question in enumerate(EXAMPLE_QUESTIONS):
+            if st.button(question, key=f"example_{i}", use_container_width=True):
+                selected_question = question
+    elif st.button("Начать новый диалог"):
+        st.session_state.messages = []
+        st.rerun()
 
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
-
             if message["role"] == "assistant":
+                if message.get("fallback"):
+                    st.caption("Семантический поиск временно недоступен, использован лексический поиск.")
                 render_sources(message.get("results", []))
-
-    typed_question = st.chat_input(
-        "Напишите вопрос о конкурсе..."
-    )
-
-    question = typed_question or selected_question
-
+    typed = st.chat_input("Расскажи о себе или задай вопрос о конкурсе", max_chars=1500)
+    question = typed or selected_question
     if question:
         process_question(question)
         st.rerun()
 
-
 with tab_about:
-    st.markdown(
-        """
-        ### О проекте
+    st.markdown("""
+**БВ Помощник** — справочный RAG-ассистент для школьников, родителей и
+наставников Новосибирской области. Помогает выбрать конкурс, начать проект,
+разобраться в подготовке и найти официальные материалы.
 
-        **БВ Помощник** — это справочный ассистент по конкурсу
-        **«Большие вызовы»** в Новосибирской области.
+Ассистент использует карточки базы знаний с источниками, сезонами и датами
+проверки. Поиск комбинирует эмбеддинги Sentence Transformers и символьный TF-IDF,
+а языковая модель формулирует ответ с учётом недавних сообщений.
 
-        Он отвечает на вопросы по подготовленной базе знаний и показывает,
-        на какие фрагменты опирался при ответе.
-
-        ### Что умеет помощник
-
-        Помощник может рассказать, кто может участвовать в конкурсе,
-        какие есть направления, что нужно указать в заявке, чем основной конкурс
-        отличается от «ПРО Больших вызовов», где проходит региональный этап
-        и в каких случаях лучше уточнить информацию на официальных ресурсах.
-
-        ### Ограничения
-
-        Помощник не является официальным источником информации.
-        Актуальные сроки, регистрацию, контакты и официальные требования
-        нужно проверять на сайте конкурса или у координатора.
-        """
-    )
+Он не принимает конкурсные заявки, не оценивает их от лица жюри и не заменяет
+координатора. Не вводите личные данные: сообщения используются для генерации
+ответа через внешний API.
+""")
