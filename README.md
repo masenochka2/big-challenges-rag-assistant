@@ -34,10 +34,11 @@ Python, Streamlit, Sentence Transformers, scikit-learn, Hugging Face Inference A
 | Эксперимент | Результат | Статус |
 |---|---|---|
 | [01. Retrieval](experiments/01_retrieval/README.md) | 150 вопросов, 16 конфигураций. Recall@5 на test: 50,00% → 56,83% | Завершен первый сравнительный этап |
+| [01a. FP32 vs INT8](experiments/01_retrieval/quantization/README.md) | E5-large hybrid: веса в 4 раза меньше, p50 в 2,5 раза быстрее; Recall@5 test: 56,13% → 56,83% | Завершен |
 | 02. Query Rewriting | Улучшение поискового запроса | Планируется |
 | 03. LLM Selection | Сравнение качества генерации | Планируется |
 | 04. Conversational RAG | Учет истории диалога | Планируется |
 | 05. Proactive Dialogue | Консультации по критериям и возможностям подготовки | Планируется |
 | 06. MCP Tools | Работа с актуальной информацией | Планируется |
 
-[Бенчмарк и описание разметки](data/evaluation/README.md). Результаты предварительные; исследовательские изменения пока не входят в опубликованное MVP.
+[Бенчмарк и описание разметки](data/evaluation/README.md). Результаты предварительные; исследовательские изменения пока не входят в опубликованное MVP. Замеры FP32/INT8 сделаны на CPU Intel Xeon Platinum 8573C, не на сервере демо.
