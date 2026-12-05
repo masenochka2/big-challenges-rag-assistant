@@ -1,0 +1,66 @@
+{
+  "qwen35_9b": {
+    "model": "Qwen/Qwen3.5-9B:deepinfra",
+    "provider": "huggingface/deepinfra",
+    "endpoint": "https://router.huggingface.co/v1/chat/completions",
+    "key_env": "HF_TOKEN",
+    "protocol": "chat",
+    "reasoning": "disabled_requested",
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 700,
+      "reasoning_effort": "none",
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "deepseek_flash": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:deepinfra",
+    "provider": "huggingface/deepinfra",
+    "endpoint": "https://router.huggingface.co/v1/chat/completions",
+    "key_env": "HF_TOKEN",
+    "protocol": "chat",
+    "reasoning": "disabled_requested",
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 700,
+      "reasoning_effort": "none",
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "deepseek_pro": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro-0813:deepinfra",
+    "provider": "huggingface/deepinfra",
+    "endpoint": "https://router.huggingface.co/v1/chat/completions",
+    "key_env": "HF_TOKEN",
+    "protocol": "chat",
+    "reasoning": "disabled_requested",
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 700,
+      "reasoning_effort": "none",
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "gpt_oss_120b": {
+    "model": "openai/gpt-oss-120b:deepinfra",
+    "provider": "huggingface/deepinfra",
+    "endpoint": "https://router.huggingface.co/v1/chat/completions",
+    "key_env": "HF_TOKEN",
+    "protocol": "chat",
+    "reasoning": "low",
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 4000,
+      "reasoning_effort": "low",
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  }
+}

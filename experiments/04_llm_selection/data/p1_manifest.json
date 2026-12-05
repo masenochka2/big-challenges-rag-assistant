@@ -1,0 +1,31 @@
+{
+  "prompt_version": "P1-friendly-v1",
+  "original_cases_sha256": "315d95e27ce1679e28f54980513171e013a8ca790ed0660f84050d2750d17f5a",
+  "cases_sha256": "5f928f26047539742aa197060d0e62719f1d8fe0ed8bf409eab25d165595c660",
+  "recommendations_sha256": "f2a9944c6b6015dea81886f689b49a086e84c28b9d0e4ace08962fc8fed7496d",
+  "model_spec_sha256": "53235306ab2242041aa36ca07f2fd619cca5dc8b666367593c519d179b40b682",
+  "cases": 10,
+  "model": "deepseek_flash",
+  "context_mode": "real",
+  "question_ids": [
+    "q001",
+    "q013",
+    "q030",
+    "q034",
+    "q062",
+    "q072",
+    "q083",
+    "q098",
+    "q110",
+    "q139"
+  ],
+  "changed": "prompt instructions only",
+  "model_parameters": {
+    "temperature": 0.2,
+    "max_tokens": 700,
+    "reasoning_effort": "none",
+    "stream_options": {
+      "include_usage": true
+    }
+  }
+}

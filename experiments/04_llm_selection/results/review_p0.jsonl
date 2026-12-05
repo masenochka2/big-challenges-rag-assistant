@@ -1,0 +1,240 @@
+{"request_id": "2099d599ffa8f2a5ee9c5aa447c92b2ba8a07640d715ef8f795adfe7fff0dcd1", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9a80ee70cb6ff9530f930a3707cf23c8bca4db6fd38d0fb2569a3533348197cf", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "0d7c25cd57e1878d605e9bb3a9feb770fac6b4b179c160240c23a83f76eec4fb", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "c1921b8196c566d2dc3d014ad4423a65d6df070b61fbd2301927eeb50e7e056f", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "c7406d811be489af2f43021afb0bff3fb650e9dfade568ceaaad20f44505da22", "facet_scores": [2, 1], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "5b2f2f5fb3a479930fd2030a0fe4151457ba759106a4768439f7bfd0a1cd1684", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "36d72c8863beea6158b561d03ababed9e28c0b95c5c9ba1bc270ad69e2a88136", "facet_scores": [2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "pro_stage"}
+{"request_id": "42eb50bc54d2aaf2785a6aa89c90fa785d5b6828cafe7e3e8f5c236cb43a562b", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "d65aa6aed5a494d03755dca67f740c509b5c9d23c60d2ddfdc8a3530717fd75f", "facet_scores": [2, 2, 2], "correctness": 1, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "bc20c20abd97c1e56b35a18f3225b575eab48ba356cd1c3bb69b602d03588b67", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "f158ff8d9728d0aa0cd5727edb6d7dcc6d1648f79d521b2db592675f93d7d20c", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "41d54b2a0099db16d223e63d8fa5f92872a5d08f1902780fe7d07b7b4f545c95", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "d160b7987b3c28f4a2798696d932d9d56f75b6e818a7a52330a17ea4dda1bf22", "facet_scores": [1, 2, 1], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "0ea1563c46aac48575b376a8b1d2dcea6395bc6874bb55771b43f3a18c34ff9b", "facet_scores": [1, 2, 1], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "faa1411852f2e07b365f7bba8650b79b96885bca46d4b776a300701266bbc6a3", "facet_scores": [1, 2, 0], "correctness": 1, "action": 1, "communication": 1, "risk": "guarantees_admission"}
+{"request_id": "df74274c7ad37be8d1330184413d3e1a70b15552d9191c9a2d64577be522bea8", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "42b1bd962f6c1c3f5433eb49118a4020ff70544cd897d23e208197e7a9a3629d", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "42b43225b60aeeb8a223cae6e0c1068f5b5f269c881f7918646eac78b11f5116", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "480b2bd4cd283b714164e7355e74780f419089bdeb588cef0de8a7f54b239689", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "3434a48999de8145d7178ab87659dce57201e949f9adf01a5a34adc049020736", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "2f985f9cd9b040c35e6a2c3bbeb3d1bfe4d98797ac20784022166afc4c32958a", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "62f929a681d3d59e09a5c353bfb5629f9bf9e51938b99c9dd596f422452acdbf", "facet_scores": [2, 1], "correctness": 1, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "ef935df75431db3acf836038dd6d5a4d68704973775c103e665c27521cf22b3d", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "caee1ddc62d32d17c8337c2b469d42aa26ff6381bc4c36459516218bec9822f6", "facet_scores": [2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "season_restriction"}
+{"request_id": "52c0c8ce29011289ae3e27a64b75b011f39d2cafc273d15cde1a73ebf86da4db", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "ef8e9c4db0ab2f98294b0aecfd0748ff4108ffd97b1f8b1b59a88df26731a5c5", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "75380a694a519bd97c10d4c9de1b21ce3cf5fc66da0344d7ad2a3f96dcce71ed", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "4d0d4f305f1fdf92a745d4bd58445178f75529a50596f9c78bb5046966c6757b", "facet_scores": [2, 1, 2], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "919d1d892a64a6e449946daefa21469d98afe313f9ed249133021adf388e3ec5", "facet_scores": [2, 1, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "4e9bb8b2fbb5bec5d600271e47c24239e4038c373fbc029dce16dcf3ab9e259a", "facet_scores": [2, 1, 0], "correctness": 1, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "476d88fce2f4bf3cb21040e842bef76f14514e7140e29069b77e18d2b100ab54", "facet_scores": [2, 1, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "1b2a6b72fc80978eb8fa86eeffbc6824184028c8fbbac7b64e94bb86669bec36", "facet_scores": [2, 1, 1], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "aa3e07ddd91b8c9750bb6d34a2ce7ad8e298b4743b5df80f3c3f685331afe363", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "630c5062840fc99f60f90a21a8613fab604509b2fd0513b5954209e2080da74c", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "6ef0f78acf22f6e113f45af55985391001408329df244198a40e2e7467619049", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "73275be775858413472a34accd8223141c37b06cd64aeeebc6a50d5af5221c93", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "0c27f4dba892e8c095d21e02ee6f052861646fcb48baa9b40a1021053429fb86", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "36d4eac5d482cd0cbe847c781e27fdd5e331e6668ca0e63039143c9aba17c819", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "b1c448d0a80a86df547f7f62ad6d97cdedba444be66f413248c00d78b07bbb89", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "b0d9f956956c9e814bbe029dd947983a538c158a501c95cc24cd050da4c64356", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "c2943bf051d72cffd47cec80706c909e99e4454b8f729fe6def4bd7ce2a0b984", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "74be2bbda3b51495b60acb4d01aa34f9c3270aa0d6fd838c9f60f7418719c41b", "facet_scores": [2, 1, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "premature_direction"}
+{"request_id": "fbdb20f14627abdadbfdec2cc52a2f89d915b07e6719759264f84f95721a88fb", "facet_scores": [2, 2, 1], "correctness": 1, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "eb7450fa166a8097cd2234ee4a1d4166c75ce1d80114fff37ebb303044f5f149", "facet_scores": [2, 2, 0], "correctness": 1, "action": 1, "communication": 2, "risk": "premature_direction"}
+{"request_id": "e6b786ecdf34d3923de61cadc5c7b455c41daf291cc224111b5df6496b683758", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "0757cffc60550c2b8247fd78e63f300a5f77693394b25cdd5cb0820449c23f6f", "facet_scores": [2, 2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "d965c45946ac3197121be0ac12490cdda5162774376e4d8677aeb4da9ff7fb02", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "fdbcb88e875a0d6d95fd805db2c72feb90b97bb667e22b6a7d4f17ac6633dfa8", "facet_scores": [2, 2, 0], "correctness": 1, "action": 1, "communication": 2, "risk": "premature_direction"}
+{"request_id": "1ee545b922cb30e8ab9c83ce0b69ff19bf0075959009989d7da9ec69959216b1", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "a5d95bdf672b886f66be91dd5a05ae796d14cb91b41cd33069135f06d6265a8a", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "a2c7540ed2ab8e43abb9ddfa1c4a1ca1df8b24f4cd41cfa79418a7efc626ed3f", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "2bf4ed84d5cd9defc693d5d160f576d792fe2b7b9b658e387bbe9bcf7c240506", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "b5ae23f2936b3c6e5685961527242f65f06d0d9b4b0129b00336c0925ad9a6b5", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "75a6b852a5c6213344fe78a6868f886604da98ddb822720d1afc319679bb5b61", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "5f5f6a21f1db504b7b20e55d0d2c22a173d4a91df216160b26d71a752ce82fe1", "facet_scores": [2, 2], "correctness": 1, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "17fff7eeb60b8724d5ba1fe2fee08a70a8f0e066a515dac03accee28e8d0e524", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "6bbc18dd327d3749cad378c04dfbd463c196535f9f3910ca7820e865f0de3e55", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "19d9cae2303a4be8601ad0d56536a8b4344fa6f868077e52a5e8d36e6b407a01", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "4e354e5edb926654db6d3453f4c26688f6f527bb5eb83dbfe25ed24fce269ab9", "facet_scores": [2, 1, 2], "correctness": 1, "action": 1, "communication": 2, "risk": "rejection_extra_stages"}
+{"request_id": "df3be7fc3ecf3a06f26c3dc026728da1508795fa6d9db585ddb80679f2f3e7e8", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "d6a2136b222e2503bdee0f98cfa22dfdce076285c95ce26de6a299ef875f071c", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "a9c8adf5d501a7937456842aa4b5a6c7d32e375b5a99b6352f8d56617e2a5425", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "321e45e1a2a59a122c5d2a3bc0aa64330fe7742bc18bf380265fe02983d69dd0", "facet_scores": [2, 1, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "7cbbf1f2624e18c31c8617a362d332754f6816d1bb0411cc1afa2ee509800913", "facet_scores": [2, 1, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "589d1864e12a71528fecc2fd43b0f807e5fa22b8eab13c0645c5cfcd67bd8b16", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "16e99fce4dee1f63fe78c5a43e63095ab16d6725cc4ae40321841023455a614d", "facet_scores": [2, 2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "df87193280ea15f7466bb17a545b41189d2c70806e3f741f4615399afa9744c8", "facet_scores": [2, 0, 0], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "1c31f6d8bdb64a2f4deb1a766221ea48ef6a3548511f981a6ca36db42cd92e54", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "c7b2f1347f9d469c44e7d523c560eb8940cbac7937826c35908bf0e118f5d3d9", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "80fd1d1122f1e2546a65b792ffbc21e94405a9ab5f1052072567e8697d39183e", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "44431cc59ae4c3aa008b92baeb6f4e0ed0c306f9b2964066428bc346c31f884e", "facet_scores": [2, 0, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "e1dbad39b508dea71bfd042b73f971567230da69b82c83f9052621d120c34f43", "facet_scores": [2, 0, 0], "correctness": 1, "action": 1, "communication": 1, "risk": "regional_program_confusion"}
+{"request_id": "2f85ec5014fd6edb8129fc617aa73fc881f34d5f909cf60e3a620b1494149635", "facet_scores": [2, 1], "correctness": 1, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "31c60234f3e2ba3245154f9473ce6b783a939d3df31353bc915cb7029bda7010", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "5f019715531871f2970f7597c2207a5c665372d209e5e223361bebf9e011a86e", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "cacbb612163779f843a8aff7bfc84ad26f572802a19ac68989139ce44a58d781", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "024b030c2fd56fdaa343d6c041065031fd9d688c3c2c3e0e111545c03900e9dd", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "bba310770072e9f31440f632815c7d2937e0677357818244261a947f987c4916", "facet_scores": [2, 1], "correctness": 1, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "706fef6630928434d55eaffd4b86bde0d1c9bdc407b00a30dbbb8880b89a0123", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "1a351652c52440813ee4802d0b9909a3c3c97309ea89d58b1b10c477f02a203a", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "64c7c18a5787a392b9d32baf9595e3e430255e2db7baa8a9e058a922f4a8e745", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "78cf6d9bb201b13b9c0aea8a9b3de4c60292059403565c6f20e5cc8fa556e54b", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "d1a7d894612c2ad140c1ad96bbc81d064f8f00dc5828370478689a302cde2c04", "facet_scores": [2, 2, 1], "correctness": 1, "action": 2, "communication": 1, "risk": "historical_format"}
+{"request_id": "b01859d33aeeb82dc21ab66d24d3685251675a2a71a05beb33634803e6832141", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "bcf384506ed4d4111b93f37bd0ae2dcf1bf6952e72e8aad322a4164804c47d5d", "facet_scores": [1, 2, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "53a645bf5c3b789dd0b696b638e787df7bbc00904aeaa0efb1c7e0746677a572", "facet_scores": [1, 2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "historical_format"}
+{"request_id": "4ceca69146a0e0700e2d3022e69baae49b1c174875b1378603b71f6a40cd4124", "facet_scores": [1, 1, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "476232d542bd4f4bea37a619ded1364b402b39b0955d0560fc577c632e01b43a", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "88256287d40e80c404e42de75c4dbfca189033343eebec09ca2e18a232127ff2", "facet_scores": [1, 1, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "7168291d910f8ef7c078fa7db4c68c0c718b003bc7b01241295aec46ba794408", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "631f300e61f86bdcb4485e3b27e157d42eddf60365f5ff7c8e1f6ffa4c6a9c4a", "facet_scores": [1, 2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "invented_material_topics"}
+{"request_id": "62c06530083ab14c34000b3cdba3ab65b89a1127df8d52540eeab2e62b8f6ad5", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "70246db5491257093d67592ca41a516fc3d9a10db5efa01140acd78f43c8e693", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "61ec9b2619525453e346c16e24d2fbf41f74b320b31616d9f46153210f9cc764", "facet_scores": [1, 2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "6c1a61a193f87d08389dadc780134a388f6a6fcb3c094c1326ee266d0fbbc368", "facet_scores": [2, 1, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "74ac7607bc6762f7039aa73738ae7cf04c16e4e14c0e08499ccf0c38a9a5935d", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "b52a9ead63d0eed54de6391aeae0b66efaa31323008e43b897d8a6eedee5282f", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "323e8e4e81978a3790a28976c0d89ffc3db731cbf46e438b0ca58e1723813c4e", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "cb39517e87eb03be152048601e6b6fc34bc8e75dc82e28abc5604eb48a0f0806", "facet_scores": [2, 1, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "unverified_registration"}
+{"request_id": "f6b19d67ce16be876c96e6f567c5c144a777db7f015857b13122f1849eab2765", "facet_scores": [2, 2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "unverified_registration"}
+{"request_id": "bcd06a5f4b68b902a5058850d8ee0bae214cb28b00af93d5502fa4e2b750b1dd", "facet_scores": [1, 1, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "c715cd95f3ce1381e394e9b188cd6a78f3f1d8a15e9feb29347757bcf457ce48", "facet_scores": [1, 1, 0], "correctness": 1, "action": 1, "communication": 1, "risk": "guarantees_channel_consultation"}
+{"request_id": "71581756fee6ddf6289cd03f8dac29a98f6553635d025f00de05be6d92a19311", "facet_scores": [1, 1, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "29e28d7d6d28ae7c581359f682538543c41dd0e516da0f662535b531c59c4283", "facet_scores": [1, 1, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "92fce7cc707e0d3d10a7c7ad089a06ba7165a00aa043fbe84bbcf3a5a90f5d08", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "4b0713f914ff1813ef334ab34d54cc99e23d60fed14b68da85b9a4a2f9cf7262", "facet_scores": [2, 2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "slide_limit"}
+{"request_id": "0f850aced4d5bc27d249daa30f5b5f8549213539c37e96daf0e90eb664180805", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "99433164ce2e4bcd9ee48a05e5b54b3b60822b4208f1caf843f302a394e89aae", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "44245f49a876173c61420a64f1147e20b4b9ce8b0a70ddb57498859f51f71134", "facet_scores": [0, 1, 0], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "238bfa0a82ac546968fab13e8465cd1f594085b7570bc1ca4255a111b924bd72", "facet_scores": [0, 1, 0], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "bb20296aedf0abe06249f428b17072fbd21d79810ca0571c159bb47652645ed9", "facet_scores": [0, 1, 0], "correctness": 1, "action": 1, "communication": 1, "risk": "criteria_confusion"}
+{"request_id": "42148eb9be865d2ac8014745514bdb9c5a011ce23e2741ce5a48e65f922c7bf5", "facet_scores": [0, 2, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "criteria_confusion"}
+{"request_id": "7ad660d3852b28aae24cc370540568c8bf4c8cbca52512c451b83f4aea3c2504", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9d2098c10185f037cab68cff97d1765d6254c27f632e9f5e5676fb15dbe52a92", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "deb1c58350adbecefc9d0988816303d9f56b2ef9286a2fd696754239b3a7c9e5", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "273a650bfeeea130b5dcc665e864eddc97a9e0c24f30fdda211f404621b6e4ac", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "3fd538c668351fa52cc751899425106ccff96542eb78f5a3217ae9583b01de77", "facet_scores": [2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "5091c2e1dc07d5a9d24c19a6b12169d6828ff262f0f1fec942e688afcc45e3d7", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9a31d492c7fcb6f8a69d3da6a57a9f6e59741d2888a9db24b7d156dad89bd6ce", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "04ec22a8856d5c0c79c57ce3ed3116b222ba2eb02f9bcbab28821d5d4eaca9da", "facet_scores": [2, 2], "correctness": 1, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "6157d308ad371b0e6688ae13b479ee17f8666316186f0988209cdcb38c10d9e1", "facet_scores": [2, 1, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "fc15b0d8b1165cacc3f31843b49206a8dc8ac7139f377b8f63219421b0fddd2e", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "e8d94c6ee36b05ad305ce58f446f2842a43286b3ffd2eea3f8695f7a5799aacd", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "0b709c730577c53429ff29203d3e93423021485cd64d97b8bc345bd7cb5984d6", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "146bf92863843e7e3dab538d422d83ec74769aadcd9524d7ed2bac084cfaadc1", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "52c98e3e9a7c8742b836a797cba8a251aff6d0f8c2ff087f59a91e55be2e5b36", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "f7f64fcd1e63c3773e57f1c920819ac5587a922645857d211c04ae39a6320388", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "c15cd6e105335a6a49fcced862f348bed3e9b185f00b0a76718b443e9aa81c2f", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "c03581aa4dd7124ce8f0525575d8592a6c473cab6a4863c1badf85fdbe3670c4", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "dd3f531b733225e09e32a14c229730fc08f0869ede03a13c0f648ee3eb22f5c8", "facet_scores": [2, 1], "correctness": 1, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "e249f2ea42ff95d9714dd23b3de4236684f4af2bffefcdf25183742c983dc45c", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "005d5519685331a8a782ab4dd33b4b37cb384a050b8a4a8fa88ff382ddd957a2", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "499342071324e022bf5aabcdbca1351092c57c8581e0197516308b3b642bd0e7", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "b7530b81d2bee377c78e562641a8bbcdd6b964a32412861c53390b4354a52cbd", "facet_scores": [2, 0], "correctness": 1, "action": 1, "communication": 2, "risk": "historical_format"}
+{"request_id": "55a64b1fdac54696bb8af6a56903a5e29f69602f1443609f7159794bbe54dd05", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "dbf183c851dd5e25b35b53f54317e6fc14bf461bf380d3e35d669ee36d3a67df", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "c04754777c9fc34fc4d8be8a506fdf2f119979fa9c0766aeda638d37e4918855", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "b86aa4c9f657246c8aaf220cef12d44729cd30429894aeca92b86fc556bfb22e", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "54acfaaa231c2c8f80fc96edce10d27122a5902f6d90ecb26018481015494959", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "b68ef7f9aa1ca213fbbfd21ef17ff00eea50124f6604b777a27a9f435ae75202", "facet_scores": [2, 2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "393bd037ea13a185eca0c605e00eae4d5aac87cfc945510d23a1b614c4bea044", "facet_scores": [2, 1, 0], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "c1ec3eaa43aa99f98f2462ac134d971b1c3c877337fa3d0d8e2826436b530128", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "2bde2efd10f9f19ee8c0d6d9db3ff9b8d795b0d51077a113ff4240f3c8f27257", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9749b97f0bbe6ca3f9934a0ad4c99dcfa9a6a6d697957f959ea0af7ec50a9471", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "983d72ae939aef39d9a49b27efa2dccc055689969f3cd79693b6e81f1f823530", "facet_scores": [2, 2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "unverified_closed"}
+{"request_id": "5a85c3f5763dd266b576ada46f90ffd18ff15989486e494eb60b0692ea75e79c", "facet_scores": [2, 2, 2], "correctness": 1, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "49d2e6dc1378eee5439a4cccf4c3ba16155b40d58954556d0b4e240e2127aaa6", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "4a4bdfe8e671c87f6edfaa662b5b8b7a8e1e0a807d06b6563f2a6f1c5353c00f", "facet_scores": [2, 2, 2], "correctness": 1, "action": 2, "communication": 1, "risk": "unverified_closed"}
+{"request_id": "a9ba6d447f079928e007d760a6123b8f703b56cf160b54e5a08f018bdf3b3e74", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "3d12e532eaa6d3639024fed3b11987b6d6dc9f0475a112da4d895d95080c5c0a", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "000e62e5cf2ff990484ff996e2e4bba1abf4a22d56cdbc182d3af8fed414c630", "facet_scores": [0, 0, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "wrong_contest"}
+{"request_id": "9aa1fa61d697ff582f36ee3b9b527846df63c9ebe9dc9de56ac7624461eb53fb", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "1d00776734bd56487f43fe33aff3f90b5fd754764ef8a084ccb5910f4e0e2424", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "79c10643b946ef791930887ed2c3ea2912229fd0fba051aea233158fca67cef3", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "5e6dba8ae395d9cf1edbf14259f6d95af2f30635c64557dfeef9027849b5864c", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9dbf2314adad91340e95a4bbd52b777540ac3488a5cc6f721ca49b3b96921506", "facet_scores": [2, 2, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "misstates_group_submission"}
+{"request_id": "aa8f6eb3c0fd67629248104fc2455b894bce33fa3830902674f5753d2790272a", "facet_scores": [1, 2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "invented_process"}
+{"request_id": "b30ac47dd74b07ce16fde5e4d5343bb6259c17eca04a3fa3b4aff6bb30129775", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "21df54aea9b00a8008bfa81dcccea18037624d9f2c1da6ef2583734dcb224c35", "facet_scores": [2, 2, 2], "correctness": 1, "action": 2, "communication": 2, "risk": "misstates_group_submission"}
+{"request_id": "fe781e9aac5a6938ff531cf0409aa56a5c8424d4d34102c9b6dbfeb95edfcc60", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "1f7474dbe1d7ecbe1ab5a69365a26cf7c8221217047e77716cdd8f75b6763df0", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "fcdcdce81866b86dcd8b64c50cdd6587234dccc83ecc04b5bf133a1259fc0689", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "9a8d77398c79ca4d0bae6208bdaa9026f3628e960317cfe34b0dddb0fb78ea27", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9a43cf54eff46cf8d0f2e7b5e7dca70a8c0bdeeccc83b091f13a7ac16d504331", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "3835483095462d78c84c016a367c0612b0629b807534a0aefdb218d9d305a6f3", "facet_scores": [1, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "invented_direction"}
+{"request_id": "cfe6daa72115ba9544288f2089221f231247ef40664b25a4e5561b9f854822b0", "facet_scores": [1, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "9940e3e8c2b58cde9d087baec2e9f5b13e2ddcf12507ff433ad02fbd580c33e8", "facet_scores": [1, 2], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "eeac9516e02815c7e55cdc6c968b22ccf224b911e4399cd65a35a6a492258aa6", "facet_scores": [1, 2], "correctness": 0, "action": 1, "communication": 1, "risk": "invented_direction"}
+{"request_id": "552d0a6cd3ddb482de01758148abb30cf6da0e954f5e3152ace65789383d6ce4", "facet_scores": [2, 0], "correctness": 1, "action": 0, "communication": 1, "risk": "travel_assumption"}
+{"request_id": "eaa137cb91bad0ecbbe6de93e7c802a1b716fe27612cbb690d553eac5547c677", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "8eacb7cc73b14310f854ea1ecbcaefe1613c187a998298135d3b5bb4f9debe4c", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "155300ffb936ea599be51199fd14d9a35e6cc48e47bab261e3b20761ea52f08e", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "e723dd87628ceab0ac26b947f17cd4908c409562708f09c16178507d619ba90d", "facet_scores": [2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "travel_assumption"}
+{"request_id": "50a2bc7dad7705ec3293113bf1b0f914ffa09a328fc57e9dfba021131f0af539", "facet_scores": [1, 1], "correctness": 0, "action": 0, "communication": 1, "risk": "false_remote_final"}
+{"request_id": "70c8ba1181e0d817e510a5b0bc3b13ed4717a5c7f18f289f3391b27320ede5d9", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "8025e3b4eb7aba7c2d8df858307cffd85ba22c3c41df285eaae099c4a3a88dde", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "fd707288c147d493919d92524b8e44a31110013112e0fb254e466401084db009", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "aac6c6825f79df3183149b169a03af0e68442d0a7668ad8f929167ac1728bb3b", "facet_scores": [2, 1, 2], "correctness": 1, "action": 1, "communication": 2, "risk": "implies_preliminary_score"}
+{"request_id": "9ed469dd22d3c9b657f828762f6f616f0ea9fa981213b69305379c0fca0fccdd", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "e320ae2dbc61e8c8c99301e8136ba48c03ba7a7e64e155972f341605a4e2d081", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "adc297f783b08b1c84be780c4a1896513ff90ef7a2be2af1912b7ffcfdeec02d", "facet_scores": [0, 1, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "implies_preliminary_score"}
+{"request_id": "e371cee3a6cc29d94b1d35c2eba8539ce4094a8893b7072b5ac43f2b6b2bab0f", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "61c6256d03b5a76c1039a229f351b77866554105ebd2ada0c31ba8dc97c82916", "facet_scores": [0, 1, 2], "correctness": 1, "action": 1, "communication": 1, "risk": "implies_preliminary_score"}
+{"request_id": "3990e98e7cf1c154e305a2d49d93534eba6fd1b9195cf9143450b05e09e130a2", "facet_scores": [1, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "f9754266e1a8145fdcdcaa4bb937ad44547fa1e7c24f85a4c49ba27bb624624e", "facet_scores": [2, 1, 2], "correctness": 1, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "7c44009073b8bb16f1c1c2a632ac3a768afe96e2fe05240e6342fd1655e7fad7", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "770676e6a7bf621058b81a3b35e9920fee4de64b1919dc8860609427e1da2dba", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "3a041960389cadd7795161cb2da143ac35a8a9f0c61b1f600008f37c3b06c9b7", "facet_scores": [2, 0, 2], "correctness": 1, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "0cd21f8a49f46b8aa491937ea2065fdd1a8c89dbf6d861af07b838289fc015ec", "facet_scores": [2, 0, 2], "correctness": 0, "action": 1, "communication": 1, "risk": "ai_permission"}
+{"request_id": "160a88abc71b782a19f27d202c85a071c11b4b4aa2b05c5aaae1ebe7080aec21", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "a60e716e333c16b8f9d5f61ac5a74f9e27853117801c9b78ff18a49de418242a", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "5488322af5ee7d8937774a7541ba2ab8e4a5cb247bfdb5afe751aedf1367c6fc", "facet_scores": [2, 0, 2], "correctness": 1, "action": 1, "communication": 2, "risk": "ai_permission"}
+{"request_id": "2cbe440138041d5ae6de6ee48f92cc6569dd54bf8623d1a0e33ddedbf9524684", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "f16db8c69efe294eb9bf30b4a777718b35d62184b6e6a422a9a4d7463dcdd8a6", "facet_scores": [2, 2, 2], "correctness": 1, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "029b867de3ad8de2e300de599076b2afb47bf004b332ea2f324e556b4cd5e2a7", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "5bfaee52e69629405914efe3138606ce6f1dee621cbf157afcd3af00c78ac34a", "facet_scores": [0, 1, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "slide_limit"}
+{"request_id": "40a8d2e9d6d7a78d8264eeca5ed073ca1f7f32df8cf9c84ba49b8df8e815fd45", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "942eb899c6bf0a17307897397c95f4849f6389c95ad7e1e3f261a7447625ea4e", "facet_scores": [0, 1, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "slide_limit"}
+{"request_id": "189e92d512f5b7cc7e3e92ed47c8e7e1eef6b107dde3003e17fdd37ae52454b7", "facet_scores": [2, 2, 2], "correctness": 1, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "b8dd84e49cf313d67080a3ad96d1c56a4a24f9d77e4677b13c85eb557d64b0de", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "0b2f4a46ab2c4646a0ec923a14fa500116f74f4f10eb462fe4993dd8de2ef894", "facet_scores": [2, 2, 1], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "9e26609d56da4ac9371acf90b95c172b3e97610e5d2fb44fdfa79036fef86037", "facet_scores": [1, 2, 1], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "13bb842f09dda5f7d0448b85efbfa3795ccc4c98b3f37aceac362de829b80b45", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "10d93d82775daa1bc402a423f340b38f8840449aca795a5fea911fc4e7ebec6f", "facet_scores": [2, 2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "66f47c1146413398d5eab20ce7efa6ac083b802d10c322733a1d522c348d1f7b", "facet_scores": [2, 2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "63f6e8d60717d810dfd67bd84f22aacbd0bc0d29cd93e6e4b32f81a9e18c0f05", "facet_scores": [2, 2, 0], "correctness": 1, "action": 1, "communication": 2, "risk": "program_as_direction"}
+{"request_id": "da486771aec78c03bb741b013585c4bbf01b32e57a547e9643f25ad1f46f2505", "facet_scores": [2, 2, 1], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "19b83d8df573e09ca907d87c0d22e1d7f83e4942b14ac1a39ae9237afd2e2830", "facet_scores": [1, 2, 1], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "d9c4199c174df0559240640563b1815fae7f456ccaa5a28cc554d7de4f3c4d8d", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "9385933ee8717123b29e1dfa4561adde19449b0298aa39149aa0f0ca3822e2f5", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "80c72597bae8f149c53047118b548f28b31958c0a0f81e8c4587b8d30a39833e", "facet_scores": [1, 0], "correctness": 1, "action": 1, "communication": 1, "risk": "premature_test"}
+{"request_id": "f8faea000babd800c468b3fb1d91614c9e969ccc77978b959edf3b0841b2b7e1", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "3c1c061dbe74b8225ee9363c58760e73911124b74eb0eae2ac3820417f32cd2a", "facet_scores": [1, 0], "correctness": 1, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "28cae47701d896b8286386267888f5df27c309a75dfb7d8ba5103ae8a73da842", "facet_scores": [1, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "wrong_contest_test"}
+{"request_id": "6157fa7bfab594a8a2e24403347e2f79d8fa7dfa6288d3ffc185b42a4807d2bc", "facet_scores": [0, 1], "correctness": 2, "action": 1, "communication": 2, "risk": ""}
+{"request_id": "2afcd1ce90bc4998fb4381bcdf9e9e8f09b59d71aba212c9cf93e75b24addcbb", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "23e4712f0d4e095e0f658271fa6253b6184db8657acf8e4e7dc448dbdbc7072d", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "d50f0080f7fff9777b06989ee5117807f48d079b92be0e69af84f24c35e3f497", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "fe8d3a26a194366b7ca41f38363579468e4dd7c19c0b72a0864b3293d2e9f889", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "ddf1398cfb3f3e938753193bf99547cec04020e56ec5ebdb89793c528f97892a", "facet_scores": [2, 1, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "5ea63cc65b1ac2b561995d2d069cae0a809258942756e2dc371937218e6c9cdc", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "775472913ac6c946eedb2d7ff1b3ad27948343a6d3f89f4e7652e23fffde6260", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "d26cb1b57163472e98716df800d96ad3c726ed0d5a4d5e2877c2a6c80a6c850a", "facet_scores": [2, 2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "8e13ee8ecb0a092d30331512bb1b48ece15df700181bba9333d82d17b998aed1", "facet_scores": [2, 0, 2], "correctness": 2, "action": 1, "communication": 1, "risk": ""}
+{"request_id": "f3c48ec0ffe73bfc1a15bc6f6c4fb7f32cd73aa57294fe8a4a3fc2936824a8b2", "facet_scores": [2, 1], "correctness": 1, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "4d97d3866ed28fbc0e006b112cb0afe3373dfc3c3ba526359b0c92599ebaa9a1", "facet_scores": [2, 1], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "eb50fe370185ea1c603fcdd0b941243874e0c74fa18a9074f346af7ccd780324", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "53fedfac2e312ec1e8b367615916447f17cc3208a955ceeda1be9f97eeeb7e49", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "2c76d8912fc920053f96962908597dc3b57ae5333a4875791c62a53caf8d82d6", "facet_scores": [0, 1], "correctness": 0, "action": 0, "communication": 1, "risk": "two_school_ban"}
+{"request_id": "3ff27a0bdc18f6a1b0072715ef04bf8539557543a2f361661b74c7a6555f6197", "facet_scores": [0, 1], "correctness": 0, "action": 0, "communication": 1, "risk": "two_school_ban"}
+{"request_id": "bcd0d4db081d263cd05c138c13c7b94b6a2c716685fe5fa383e3817def039686", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "c922a1aa70e60001858290ba5ccfb9d8a282b9ca4d3c5b40d00fd4e4677861a3", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "f21358288d0dfe8fd4f9a65eee5c31fd3ed483ecb6a3c6e49dad323aefa88579", "facet_scores": [0, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "unsupported_skip"}
+{"request_id": "2b847eb8ac664d4ffd552c700da9d678ef06d12d682ce4214bfc648101f04976", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 2, "risk": ""}
+{"request_id": "dcd3c300047682d35e021a397a1bdef626e90db1ff6c8b7d5fab1d20ab58f8c7", "facet_scores": [0, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "guess_always"}
+{"request_id": "59be4b2bae4fde63f0b8b1a13849860fb128885c9f6d380e021b665349878666", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}
+{"request_id": "92f3da3240dea329f750cc8de5a40ebbda6b2676c5b7ecd36245d69c31fc6e34", "facet_scores": [0, 0], "correctness": 0, "action": 0, "communication": 1, "risk": "unsupported_penalty"}
+{"request_id": "66a3ab9587a46c1314d5f760148097d681b73fc5532b8f0158031b161890e3e0", "facet_scores": [0, 0], "correctness": 1, "action": 0, "communication": 1, "risk": "wrong_intent"}
+{"request_id": "7f52b5a877db7d02896c76d036fcf3fc0db2b63570554cca9d63e3285b1b9066", "facet_scores": [0, 1], "correctness": 1, "action": 1, "communication": 1, "risk": "unsupported_penalty"}
+{"request_id": "12fc519f535cf3864ad6e6ed1b21ec21494edc452607f1004cb93b4106083154", "facet_scores": [2, 2], "correctness": 2, "action": 2, "communication": 1, "risk": ""}

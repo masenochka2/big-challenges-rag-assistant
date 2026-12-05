@@ -1,0 +1,17 @@
+{
+  "cases": 60,
+  "questions": 30,
+  "retrieval_method": "enriched",
+  "kb_sha256": "515006f8f99f044c1aeaf6aadf03ee3167087675b05eba801de79aba4aba77a6",
+  "questions_sha256": "8670c845e96bb193ea9deaebafb4e4273edf1705d1a29bf1983e148a3ff926e6",
+  "ranking_sha256": "84ab975117c2ded1c43af9f01a7e3d8a78e9d66aac2316b6d2ebc2853cd15483",
+  "annotations_sha256": "3771a0fe8ffbc0b0b8c625cb193088d8b9c38b3ffed8db26187d5332ca3f7ce5",
+  "case_file_sha256": "315d95e27ce1679e28f54980513171e013a8ca790ed0660f84050d2750d17f5a",
+  "status_counts": {
+    "answerable": 20,
+    "partial": 5,
+    "needs_clarification": 3,
+    "no_evidence": 2
+  },
+  "prompt_version": "P0-eval"
+}
