@@ -1,0 +1,49 @@
+Offline inference: socket syscalls blocked; ONNX telemetry disabled.
+Indexed minilm: (93, 384), 2.9s, {'max_length': 128, 'truncated_cards': 72, 'median_tokens': 143.0, 'max_tokens': 385}
+minilm: 50/150
+minilm: 100/150
+minilm: 150/150
+Indexed e5: (93, 384), 3.1s, {'max_length': 512, 'truncated_cards': 0, 'median_tokens': 145.0, 'max_tokens': 387}
+e5: 50/150
+e5: 100/150
+e5: 150/150
+Indexed e5_base: (93, 768), 6.7s, {'max_length': 512, 'truncated_cards': 0, 'median_tokens': 145.0, 'max_tokens': 387}
+e5_base: 50/150
+e5_base: 100/150
+e5_base: 150/150
+Indexed e5_large: (93, 1024), 19.6s, {'max_length': 512, 'truncated_cards': 0, 'median_tokens': 145.0, 'max_tokens': 387}
+e5_large: 50/150
+e5_large: 100/150
+e5_large: 150/150
+Reranking: 10/150
+Reranking: 20/150
+Reranking: 30/150
+Reranking: 40/150
+Reranking: 50/150
+Reranking: 60/150
+Reranking: 70/150
+Reranking: 80/150
+Reranking: 90/150
+Reranking: 100/150
+Reranking: 110/150
+Reranking: 120/150
+Reranking: 130/150
+Reranking: 140/150
+Reranking: 150/150
+Finished 2400 rankings
+keyword_overlap 0.235 0.4861 0.2178 2.69
+bm25 0.206 0.4306 0.2032 0.18
+char_tfidf 0.3889 0.6667 0.3489 0.98
+minilm 0.4931 0.7778 0.4318 4.53
+baseline_minilm_keyword 0.5 0.7639 0.4359 8.05
+e5 0.4641 0.7222 0.4272 4.05
+e5_bm25_rrf 0.3588 0.6389 0.3257 4.38
+e5_char_tfidf 0.4942 0.7222 0.4604 5.41
+hybrid_reranker 0.4479 0.7222 0.4071 433.19
+minilm_char_tfidf 0.5093 0.7917 0.4439 6.22
+e5_base 0.4699 0.7778 0.4163 13.08
+e5_large 0.5498 0.8333 0.514 27.82
+e5_large_char_tfidf 0.5683 0.8472 0.5249 29.22
+e5_large_bm25_rrf 0.4051 0.6944 0.3837 28.06
+ensemble_rrf 0.5498 0.8194 0.4982 34.45
+e5_large_reranker 0.4618 0.7083 0.4249 386.22

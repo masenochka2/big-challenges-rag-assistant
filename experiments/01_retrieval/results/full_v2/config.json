@@ -1,0 +1,115 @@
+{
+  "kb_sha256": "9adebfc8c4a12f37baf08e151a770d348ace12ff0c391028b57ea401b70e1bb7",
+  "dataset_sha256": "8670c845e96bb193ea9deaebafb4e4273edf1705d1a29bf1983e148a3ff926e6",
+  "cards": 93,
+  "query_count": 150,
+  "status_counts": {
+    "answerable": 112,
+    "partial": 29,
+    "needs_clarification": 5,
+    "no_evidence": 4
+  },
+  "split_counts": {
+    "dev": 50,
+    "test": 100
+  },
+  "truncation": {
+    "minilm": {
+      "max_length": 128,
+      "truncated_cards": 72,
+      "median_tokens": 143.0,
+      "max_tokens": 385
+    },
+    "e5": {
+      "max_length": 512,
+      "truncated_cards": 0,
+      "median_tokens": 145.0,
+      "max_tokens": 387
+    },
+    "e5_base": {
+      "max_length": 512,
+      "truncated_cards": 0,
+      "median_tokens": 145.0,
+      "max_tokens": 387
+    },
+    "e5_large": {
+      "max_length": 512,
+      "truncated_cards": 0,
+      "median_tokens": 145.0,
+      "max_tokens": 387
+    }
+  },
+  "dimensions": {
+    "minilm": 384,
+    "e5": 384,
+    "e5_base": 768,
+    "e5_large": 1024
+  },
+  "indexing_ms_including_model_load": {
+    "minilm": 2927.65,
+    "e5": 3089.9,
+    "e5_base": 6731.13,
+    "e5_large": 19584.82
+  },
+  "threads": 4,
+  "methods": [
+    "keyword_overlap",
+    "bm25",
+    "char_tfidf",
+    "minilm",
+    "baseline_minilm_keyword",
+    "e5",
+    "e5_bm25_rrf",
+    "e5_char_tfidf",
+    "hybrid_reranker",
+    "minilm_char_tfidf",
+    "e5_base",
+    "e5_large",
+    "e5_large_char_tfidf",
+    "e5_large_bm25_rrf",
+    "ensemble_rrf",
+    "e5_large_reranker"
+  ],
+  "models": {
+    "minilm": {
+      "repo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "file": "onnx/model_qint8_avx512_vnni.onnx",
+      "max_length": 128
+    },
+    "e5": {
+      "repo": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "file": "onnx/model_qint8_avx512_vnni.onnx",
+      "max_length": 512
+    },
+    "reranker": {
+      "repo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "file": "onnx/model_qint8_avx512_vnni.onnx",
+      "max_length": 512
+    },
+    "e5_base": {
+      "repo": "intfloat/multilingual-e5-base",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "file": "onnx/model_qint8_avx512_vnni.onnx",
+      "max_length": 512
+    },
+    "e5_large": {
+      "repo": "intfloat/multilingual-e5-large",
+      "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+      "file": "onnx/model_qint8_avx512_vnni.onnx",
+      "max_length": 512
+    }
+  },
+  "rrf_k": 60,
+  "reranking_candidates": 15,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "dense_lexical_weights": [
+    0.75,
+    0.25
+  ],
+  "label_status": "provisional",
+  "knowledge_as_of": "2026-12-04"
+}
