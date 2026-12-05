@@ -1,0 +1,7 @@
+streamlit
+numpy==2.3.5
+scikit-learn==1.8.0
+onnxruntime==1.32.0
+tokenizers==0.23.3
+python-dotenv
+huggingface_hub

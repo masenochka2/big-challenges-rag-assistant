@@ -41,4 +41,55 @@ Python, Streamlit, Sentence Transformers, scikit-learn, Hugging Face Inference A
 | 05. Proactive Dialogue | Консультации по критериям и возможностям подготовки | Планируется |
 | 06. MCP Tools | Работа с актуальной информацией | Планируется |
 
-[Бенчмарк и описание разметки](data/evaluation/README.md). Результаты предварительные; исследовательские изменения пока не входят в опубликованное MVP. Замеры FP32/INT8 сделаны на CPU Intel Xeon Platinum 8573C, не на сервере демо.
+[Бенчмарк и описание разметки](data/evaluation/README.md). Результаты предварительные. V2 интегрирована в код как экспериментальная конфигурация; опубликованное демо пока использует legacy. Замеры FP32/INT8 сделаны на CPU Intel Xeon Platinum 8573C, не на сервере демо.
+
+
+### Ключевые результаты поиска
+
+| Метрика (72 полностью покрытых test-вопроса) | MiniLM + keywords (baseline) | E5-large INT8 + TF-IDF |
+|---|---:|---:|
+| Recall@5 | 50,00% | 56,83% |
+| nDCG@5 | 0,436 | 0,525 |
+| Hit@5 | 76,39% | 84,72% |
+
+При сравнении FP32 и INT8 одного E5-large размер весов снизился с 2236 до 562 МБ, а p50 задержки hybrid-поиска с 71,27 до 28,47 мс. Разница Recall@5 на test (56,13% против 56,83%) мала и не доказывает превосходство INT8 по качеству. Это предварительный benchmark на одном CPU, без задержки LLM.
+
+### Запуск RAG V2 (экспериментальная конфигурация)
+
+Старый MVP сохранен как `legacy` (MiniLM + keyword overlap, top-3). V2 использует результат [эксперимента 01](experiments/01_retrieval/README.md): 93 карточки с метаданными, multilingual E5-large INT8 + char TF-IDF, top-5. Подготовка текста, энкодер и scoring общие для приложения и исследовательских скриптов. При переносе top-10 совпал с архивом для всех 150 запросов.
+
+```bash
+python -m pip install -r requirements-v2.txt
+python scripts/download_retriever.py
+```
+
+В `.env` или Streamlit Secrets:
+
+```dotenv
+RAG_RETRIEVER=e5_large_int8
+RAG_THREADS=4
+HF_TOKEN=...
+```
+
+```bash
+streamlit run app/app.py
+```
+
+`RAG_MODEL_DIR` при необходимости указывает на каталог, содержащий `e5_large/model.onnx` и `e5_large/tokenizer.json`. Скрипт загружает файлы с закрепленной ревизии Hugging Face и проверяет SHA256. Весов и локального индекса в Git нет. При запросе модель не скачивается. Индекс и модель создаются единожды и кешируются до изменения базы или конфигурации.
+
+`requirements-v2.txt` не требует PyTorch и Sentence Transformers. Для запуска legacy установите оригинальный `requirements.txt` и оставьте `RAG_RETRIEVER=legacy` (значение по умолчанию). Для сравнения обеих версий в одном окружении установите совместимые зависимости обеих конфигураций.
+
+**Ограничения V2:** тесты проведены на Intel Xeon Platinum 8573C, не на сервере Streamlit. Порог `0.18` legacy не применяется: диагностика не подтвердила пригодность абсолютного E5 score для отказа от ответа. `RAG_MIN_SCORE` можно задать для контролируемого исследования; без него V2 передает найденные карточки в текущий LLM с инструкцией отвечать только при наличии доказательств. Оценка отказов и ответов LLM, подбор порога на новом наборе вопросов, проверка совместимости CPU и RAM необходимы до включения V2 в публичном демо. При ошибке загрузки не происходит скрытой подмены модели.
+
+### Проверки
+
+```bash
+python -m unittest discover -s tests -v
+python -m unittest discover -s experiments/01_retrieval -p 'test_*.py' -v
+```
+
+Полная регрессия с настоящим ONNX-энкодером на Linux (сетевые вызовы блокируются во время inference):
+
+```bash
+python experiments/01_retrieval/check_runtime_parity.py --model-dir models --output experiments/01_retrieval/runs/runtime_parity.json
+```

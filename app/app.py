@@ -1,19 +1,16 @@
+import logging
 from pathlib import Path
 from typing import Optional
 
 import streamlit as st
 
-from rag import build_vector_store, retrieve_relevant_chunks
-from llm import generate_rag_answer
+from pipeline import RetrievalSettings, build_retriever, has_candidates, knowledge_revision
+from llm import generate_rag_answer, get_secret
 from config import ASSISTANT_CONFIG, EXAMPLE_QUESTIONS
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = PROJECT_ROOT / "data" / "raw_docs"
-
-MIN_RETRIEVAL_SCORE = 0.18
-TOP_K = 3
-
 
 st.set_page_config(
     page_title="БВ Помощник",
@@ -22,8 +19,8 @@ st.set_page_config(
 
 
 @st.cache_resource(show_spinner=False)
-def load_vector_store():
-    return build_vector_store(DOCS_DIR)
+def load_vector_store(mode: str, model_dir: str, threads: int, kb_revision: str):
+    return build_retriever(DOCS_DIR, mode, Path(model_dir), threads)
 
 
 def build_retrieval_query(
@@ -97,6 +94,9 @@ def render_sources(results) -> None:
             source_text = clean_source_text(result.get("text", ""))
 
             st.markdown(f"**{index}. {title}**")
+            source_url = result.get("source_url", "")
+            if source_url.startswith("https://"):
+                st.markdown(f"[Официальный источник]({source_url})")
 
             if source_text:
                 st.markdown(source_text)
@@ -122,28 +122,36 @@ def process_question(question: str) -> None:
         }
     )
 
-    with st.spinner("Ищу информацию..."):
-        vector_store = load_vector_store()
-
-        results = retrieve_relevant_chunks(
-            query=retrieval_query,
-            vector_store=vector_store,
-            top_k=TOP_K,
-        )
-
-    if not results or results[0]["score"] < MIN_RETRIEVAL_SCORE:
+    results = []
+    try:
+        settings = RetrievalSettings.from_settings(PROJECT_ROOT, get_secret)
+        with st.spinner("Ищу информацию..."):
+            retriever = load_vector_store(
+                settings.mode, str(settings.model_dir), settings.threads,
+                knowledge_revision(DOCS_DIR),
+            )
+            results = retriever.search(retrieval_query, top_k=settings.top_k)
+    except Exception as error:
+        logging.getLogger(__name__).warning("Retrieval failed: %s", type(error).__name__)
+        # Не подменяем выбранный ретривер при ошибке загрузки.
         assistant_message = (
-            "Я не нашёл достаточно точной информации в базе знаний, "
-            "чтобы уверенно ответить. Лучше проверить официальный сайт конкурса "
-            "или уточнить вопрос у координатора."
+            "Поиск временно недоступен. Проверьте конфигурацию ретривера "
+            "или обратитесь к координатору."
         )
     else:
-        with st.spinner("Готовлю ответ..."):
-            assistant_message = generate_rag_answer(
-                question=question,
-                retrieved_chunks=results,
-                coordinator_settings=ASSISTANT_CONFIG,
+        if not has_candidates(results, settings.min_score):
+            assistant_message = (
+                "Я не нашёл достаточно точной информации в базе знаний, "
+                "чтобы уверенно ответить. Лучше проверить официальный сайт конкурса "
+                "или уточнить вопрос у координатора."
             )
+        else:
+            with st.spinner("Готовлю ответ..."):
+                assistant_message = generate_rag_answer(
+                    question=question,
+                    retrieved_chunks=results,
+                    coordinator_settings=ASSISTANT_CONFIG,
+                )
 
     st.session_state.messages.append(
         {

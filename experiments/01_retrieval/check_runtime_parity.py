@@ -20,7 +20,7 @@ def main():
     args = parser.parse_args()
     isolate_network()
     sys.path.insert(0, str(ROOT / "app"))
-    from retrieval.retriever import HybridRetriever
+    from pipeline import build_retriever
 
     rows = [json.loads(line) for line in (ROOT / "data/evaluation/retrieval_dataset.jsonl").read_text().splitlines()]
     archive = {
@@ -34,7 +34,7 @@ def main():
         if (row := json.loads(line))["method"] == "hybrid"
     }
     started = time.perf_counter()
-    retriever = HybridRetriever.from_directory(args.kb, args.model_dir)
+    retriever = build_retriever(args.kb, "e5_large_int8", args.model_dir, 4)
     print(f"Built {len(retriever.cards)} cards in {time.perf_counter()-started:.1f}s", flush=True)
     observations = []
     for q in rows:

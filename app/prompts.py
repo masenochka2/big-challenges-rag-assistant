@@ -11,7 +11,7 @@ def format_context(retrieved_chunks: List[Dict[str, Any]]) -> str:
         context_parts.append(
             f"""
 [Фрагмент {i}]
-Источник: {chunk["source"]}
+Источник: {chunk.get("source_url") or chunk["source"]}
 Раздел: {chunk["title"]}
 
 {chunk["text"]}
