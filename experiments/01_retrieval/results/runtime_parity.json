@@ -1,0 +1,3049 @@
+{
+  "cards": 93,
+  "queries": 150,
+  "kb_sha256": {
+    "big_challenges_nsk.md": "515006f8f99f044c1aeaf6aadf03ee3167087675b05eba801de79aba4aba77a6"
+  },
+  "top10_equal_full": 150,
+  "top10_equal_quantization": 150,
+  "threshold_diagnostic": {
+    "candidate_from_dev": 0.611366990503361,
+    "selection": "max observed dev threshold retaining >=95% covered queries",
+    "dev": {
+      "covered": {
+        "n": 48,
+        "accepted": 46,
+        "rejected": 2
+      },
+      "no_evidence": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      "needs_clarification": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "test": {
+      "covered": {
+        "n": 93,
+        "accepted": 91,
+        "rejected": 2
+      },
+      "no_evidence": {
+        "n": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "needs_clarification": {
+        "n": 4,
+        "accepted": 3,
+        "rejected": 1
+      }
+    }
+  },
+  "observations": [
+    {
+      "question_id": "q001",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6864835987779453,
+      "top10": [
+        "bv.name_and_strategy",
+        "pro.overview",
+        "bv.overview",
+        "bv.scientific_program",
+        "guide.compare",
+        "bv.goals",
+        "bv.nso.overview",
+        "bv.eligibility",
+        "bv.program",
+        "dir.ai"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q002",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6531013365466548,
+      "top10": [
+        "guide.compare",
+        "bv.scientific_program",
+        "pro.overview",
+        "bv.overview",
+        "bv.program",
+        "program.astronomy",
+        "bv.name_and_strategy",
+        "bv.goals",
+        "bv.nso.overview",
+        "bv.test_format"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q003",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6198945495576228,
+      "top10": [
+        "criterion.research_example",
+        "bv.registration",
+        "pro.overview",
+        "bv.benefits",
+        "bv.team",
+        "bv.test_format",
+        "prep.channel",
+        "pro.eligibility",
+        "program.nano_protein",
+        "pro.semifinal"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q004",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6585539167418679,
+      "top10": [
+        "pro.trajectory",
+        "prep.dec2026",
+        "bv.goals",
+        "bv.scientific_program",
+        "pro.directions",
+        "prep.leto",
+        "bv.nso.overview",
+        "pro.overview",
+        "program.med",
+        "program.industry"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q005",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6386344800005928,
+      "top10": [
+        "pro.trajectory",
+        "bv.benefits",
+        "bv.name_and_strategy",
+        "prep.mentor_support",
+        "bv.team",
+        "bv.scientific_program",
+        "pro.overview",
+        "criterion.admission",
+        "bv.goals",
+        "prep.practicum"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q006",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6733511791111741,
+      "top10": [
+        "guide.compare",
+        "pro.overview",
+        "bv.overview",
+        "bv.nso.overview",
+        "bv.scientific_program",
+        "bv.name_and_strategy",
+        "bv.goals",
+        "bv.program",
+        "bv.eligibility",
+        "prep.mentor_conference"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q007",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6863498477077881,
+      "top10": [
+        "bv.benefits",
+        "prep.channel",
+        "bv.program",
+        "bv.scientific_program",
+        "pro.overview",
+        "bv.stages",
+        "bv.goals",
+        "bv.overview",
+        "bv.nso.overview",
+        "bv.eligibility"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q008",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6139629430495537,
+      "top10": [
+        "bv.program",
+        "bv.overview",
+        "bv.stages",
+        "prep.dec2026",
+        "bv.scientific_program",
+        "guide.compare",
+        "bv.eligibility",
+        "pro.overview",
+        "bv.qualifying",
+        "bv.name_and_strategy"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q009",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6460004905955519,
+      "top10": [
+        "bv.quality",
+        "bv.goals",
+        "prep.leto",
+        "pro.trajectory",
+        "bv.scientific_program",
+        "bv.overview",
+        "pro.overview",
+        "bv.benefits",
+        "bv.program",
+        "program.space"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q010",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6510044471930351,
+      "top10": [
+        "guide.compare",
+        "pro.trajectory",
+        "pro.criteria",
+        "pro.eligibility",
+        "pro.application",
+        "pro.directions",
+        "pro.preparation",
+        "guide.project",
+        "guide.coordinator",
+        "program.industry"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q011",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6308746483835255,
+      "top10": [
+        "pro.trajectory",
+        "program.transport",
+        "pro.preparation",
+        "prep.dec2026",
+        "program.industry",
+        "guide.project",
+        "program.it_robotics",
+        "program.it_intro",
+        "program.nano_protein",
+        "program.it_ai"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q012",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6074001798122737,
+      "top10": [
+        "guide.compare",
+        "program.industry",
+        "pro.trajectory",
+        "prep.dec2026",
+        "guide.coordinator",
+        "pro.application",
+        "program.med",
+        "guide.project",
+        "pro.criteria",
+        "pro.eligibility"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q013",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6441811997140675,
+      "top10": [
+        "pro.overview",
+        "bv.benefits",
+        "criterion.admission",
+        "bv.scientific_program",
+        "bv.name_and_strategy",
+        "pro.trajectory",
+        "bv.team",
+        "bv.goals",
+        "prep.dec2026",
+        "prep.leto"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q014",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6471567538294091,
+      "top10": [
+        "guide.project_ready",
+        "criterion.applied_example",
+        "prep.practicum",
+        "criterion.research_example",
+        "program.physics",
+        "criterion.research",
+        "pro.criteria",
+        "bv.benefits",
+        "pro.trajectory",
+        "dir.neuro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q015",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6262581803879572,
+      "top10": [
+        "guide.project",
+        "dir.prod",
+        "prep.dec2026",
+        "bv.application",
+        "program.neuro",
+        "bv.stages",
+        "pro.application",
+        "pro.semifinal",
+        "pro.criteria",
+        "criterion.applied_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q016",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6275419072128537,
+      "top10": [
+        "program.it_intro",
+        "program.nto_chemistry",
+        "prep.channel",
+        "program.neuro",
+        "guide.overview",
+        "guide.coordinator",
+        "program.it_robotics",
+        "prep.leto",
+        "prep.december",
+        "bv.application"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q017",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6189474799943158,
+      "top10": [
+        "dir.ai",
+        "dir.space",
+        "criterion.applied_example",
+        "prep.leto",
+        "guide.project_ready",
+        "dir.transport",
+        "bv.team",
+        "pro.application",
+        "guide.project",
+        "dir.cog"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q018",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6088492889452586,
+      "top10": [
+        "guide.project",
+        "guide.project_ready",
+        "criterion.admission",
+        "criterion.applied_example",
+        "bv.quality",
+        "bv.team",
+        "program.neuro",
+        "prep.leto",
+        "criterion.applied",
+        "dir.neuro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q019",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6245694606271484,
+      "top10": [
+        "guide.project_ready",
+        "dir.ai",
+        "program.it_python",
+        "guide.project",
+        "criterion.score",
+        "program.it_robotics",
+        "criterion.applied_example",
+        "prep.leto",
+        "criterion.applied",
+        "prep.practicum"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q020",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6614347933097644,
+      "top10": [
+        "guide.project",
+        "prep.start",
+        "bv.test_profiles",
+        "prep.test_plan",
+        "program.energy",
+        "pro.trajectory",
+        "bv.registration",
+        "criterion.research_example",
+        "bv.defense",
+        "dir.ai"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q021",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6411460042027713,
+      "top10": [
+        "bv.stages",
+        "bv.benefits",
+        "bv.national_final",
+        "bv.qualifying",
+        "pro.application",
+        "guide.project",
+        "prep.leto",
+        "pro.preparation",
+        "prep.dec2026",
+        "dir.nano"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q022",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6261833358441035,
+      "top10": [
+        "guide.project_ready",
+        "guide.project",
+        "prep.leto",
+        "program.geo",
+        "bv.quality",
+        "program.ecology",
+        "dir.cog",
+        "pro.trajectory",
+        "dir.eco",
+        "prep.mentor_support"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q023",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6332436548275523,
+      "top10": [
+        "bv.goals",
+        "bv.nso.overview",
+        "program.transport",
+        "program.it_robotics",
+        "bv.scientific_program",
+        "criterion.applied_example",
+        "bv.quality",
+        "program.sys_space",
+        "criterion.research_example",
+        "bv.benefits"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q024",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.6290573282848487,
+      "top10": [
+        "bv.defense",
+        "dir.energy",
+        "bv.directions_it",
+        "dir.transport",
+        "dir.space",
+        "dir.neuro",
+        "bv.experts_directory",
+        "prep.test_plan",
+        "program.transport",
+        "dir.cog"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q025",
+      "split": "dev",
+      "answer_status": "needs_clarification",
+      "top_score": 0.6117032789768183,
+      "top10": [
+        "bv.directions_it",
+        "program.transport",
+        "dir.transport",
+        "bv.experts_directory",
+        "dir.cog",
+        "dir.space",
+        "dir.energy",
+        "dir.neuro",
+        "dir.eco",
+        "program.neuro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q026",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.6311328314252606,
+      "top10": [
+        "dir.space",
+        "dir.cog",
+        "dir.neuro",
+        "dir.eco",
+        "dir.transport",
+        "criterion.research_example",
+        "dir.agro",
+        "dir.energy",
+        "pro.criteria",
+        "dir.gen"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q027",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.640598673035154,
+      "top10": [
+        "dir.space",
+        "dir.ai",
+        "dir.transport",
+        "program.it_robotics",
+        "dir.prod",
+        "program.transport",
+        "dir.cog",
+        "bv.directions_it",
+        "dir.neuro",
+        "bv.defense"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q028",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6435943899564487,
+      "top10": [
+        "program.neuro",
+        "guide.project",
+        "dir.neuro",
+        "bv.experts_directory",
+        "dir.ai",
+        "prep.dec2026",
+        "guide.coordinator",
+        "dir.space",
+        "dir.cog",
+        "bv.test_profiles"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q029",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6648137864859556,
+      "top10": [
+        "dir.ai",
+        "dir.agro",
+        "program.agro_intensive",
+        "criterion.applied_example",
+        "program.bio_info",
+        "dir.eco",
+        "dir.neuro",
+        "program.bio_school",
+        "program.it_intro",
+        "bv.experts_directory"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q030",
+      "split": "test",
+      "answer_status": "needs_clarification",
+      "top_score": 0.6083588750527287,
+      "top10": [
+        "dir.ai",
+        "program.industry",
+        "dir.space",
+        "guide.coordinator",
+        "dir.energy",
+        "guide.project",
+        "dir.transport",
+        "program.it_robotics",
+        "program.transport",
+        "criterion.applied_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q031",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6314784569349726,
+      "top10": [
+        "bv.test_profiles",
+        "dir.transport",
+        "bv.registration",
+        "prep.test_plan",
+        "dir.space",
+        "dir.neuro",
+        "dir.energy",
+        "program.industry",
+        "dir.ai",
+        "dir.cog"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q032",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6522728141014129,
+      "top10": [
+        "bv.team",
+        "program.nano2026",
+        "pro.eligibility",
+        "prep.leto",
+        "bv.benefits",
+        "bv.eligibility",
+        "bv.program",
+        "program.it_robotics",
+        "bv.test_format",
+        "pro.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q033",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6465463942176425,
+      "top10": [
+        "pro.application",
+        "bv.registration",
+        "dir.space",
+        "criterion.admission",
+        "bv.test_profiles",
+        "program.neuro",
+        "dir.transport",
+        "bv.experts_directory",
+        "dir.ai",
+        "dir.agro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q034",
+      "split": "test",
+      "answer_status": "no_evidence",
+      "top_score": 0.6247268691284139,
+      "top10": [
+        "pro.eligibility",
+        "bv.registration",
+        "program.industry",
+        "prep.dec2026",
+        "bv.team",
+        "guide.overview",
+        "program.agro_intensive",
+        "prep.december",
+        "dir.neuro",
+        "guide.coordinator"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q035",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.6195353915912507,
+      "top10": [
+        "prep.test_plan",
+        "bv.directions_it",
+        "program.transport",
+        "bv.test_profiles",
+        "bv.experts_directory",
+        "dir.eco",
+        "dir.space",
+        "dir.transport",
+        "program.nto_physics",
+        "bv.team"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q036",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6446470126101068,
+      "top10": [
+        "bv.registration",
+        "bv.qualifying",
+        "bv.stages",
+        "pro.application",
+        "bv.timeline_2026",
+        "guide.overview",
+        "bv.test",
+        "prep.leto",
+        "bv.defense",
+        "bv.benefits"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q037",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.66158772497137,
+      "top10": [
+        "bv.stages",
+        "bv.test",
+        "guide.overview",
+        "bv.benefits",
+        "bv.qualifying",
+        "pro.overview",
+        "bv.eligibility",
+        "bv.timeline_2026",
+        "pro.preparation",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q038",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6530754750614756,
+      "top10": [
+        "bv.qualifying",
+        "guide.overview",
+        "bv.test",
+        "bv.experts",
+        "bv.stages",
+        "bv.regional_final",
+        "guide.coordinator",
+        "bv.nso.overview",
+        "bv.experts_directory",
+        "bv.registration"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q039",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6304461515310041,
+      "top10": [
+        "program.transport",
+        "pro.preparation",
+        "prep.mentor",
+        "prep.december",
+        "program.it_ai",
+        "program.geo",
+        "program.physics",
+        "prep.dec2026",
+        "bv.experts",
+        "bv.test"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q040",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6488623143596894,
+      "top10": [
+        "prep.roadmap",
+        "prep.practicum",
+        "guide.coordinator",
+        "prep.channel",
+        "bv.nso.overview",
+        "program.nto_chemistry",
+        "guide.overview",
+        "program.nto_physics",
+        "bv.test_format",
+        "bv.regional_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q041",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.618654982240404,
+      "top10": [
+        "bv.registration",
+        "bv.stages",
+        "bv.national_final",
+        "pro.semifinal",
+        "pro.preparation",
+        "bv.experts",
+        "program.it_ai",
+        "bv.defense",
+        "bv.qualifying",
+        "bv.team"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q042",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6250655823275175,
+      "top10": [
+        "bv.stages",
+        "bv.national_final",
+        "bv.qualifying",
+        "bv.program",
+        "bv.benefits",
+        "bv.test",
+        "program.it_intro",
+        "program.nano2026",
+        "prep.spring",
+        "bv.scientific_program"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q043",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6207325843414915,
+      "top10": [
+        "bv.stages",
+        "pro.semifinal",
+        "bv.regional_final",
+        "prep.spring",
+        "bv.qualifying",
+        "bv.team",
+        "bv.program",
+        "pro.application",
+        "program.nano2026",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q044",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.652857889258185,
+      "top10": [
+        "bv.qualifying",
+        "bv.test",
+        "pro.eligibility",
+        "bv.stages",
+        "prep.spring",
+        "bv.regional_final",
+        "guide.coordinator",
+        "guide.overview",
+        "bv.defense",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q045",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6367868868382321,
+      "top10": [
+        "bv.benefits",
+        "guide.coordinator",
+        "bv.stages",
+        "bv.national_final",
+        "bv.registration",
+        "bv.qualifying",
+        "bv.test",
+        "prep.leto",
+        "guide.project",
+        "guide.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q046",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6812457736798098,
+      "top10": [
+        "bv.test",
+        "bv.stages",
+        "bv.national_final",
+        "bv.timeline_2026",
+        "bv.qualifying",
+        "prep.spring",
+        "guide.overview",
+        "bv.regional_final",
+        "bv.nso.overview",
+        "pro.preparation"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q047",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6661173107981114,
+      "top10": [
+        "prep.roadmap",
+        "prep.december",
+        "prep.spring",
+        "bv.nso.overview",
+        "prep.channel",
+        "bv.regional_final",
+        "guide.project_ready",
+        "program.nto_chemistry",
+        "prep.mentor_support",
+        "guide.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q048",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6156484194720943,
+      "top10": [
+        "bv.stages",
+        "bv.test",
+        "bv.national_final",
+        "pro.eligibility",
+        "bv.benefits",
+        "bv.test_format",
+        "pro.application",
+        "guide.overview",
+        "bv.test_profiles",
+        "bv.team"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q049",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6531218618836707,
+      "top10": [
+        "bv.stages",
+        "pro.season2026",
+        "bv.timeline_2026",
+        "bv.test",
+        "pro.application",
+        "prep.dec2026",
+        "bv.registration",
+        "pro.semifinal",
+        "bv.qualifying",
+        "bv.regional_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q050",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6635769822875598,
+      "top10": [
+        "pro.eligibility",
+        "pro.trajectory",
+        "bv.eligibility",
+        "program.nano_protein",
+        "program.industry",
+        "prep.dec2026",
+        "guide.compare",
+        "prep.channel",
+        "program.it_ai",
+        "prep.leto"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q051",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6395084362718917,
+      "top10": [
+        "pro.eligibility",
+        "bv.eligibility",
+        "program.nano2026",
+        "program.nano_protein",
+        "pro.trajectory",
+        "bv.benefits",
+        "program.industry",
+        "guide.compare",
+        "prep.dec2026",
+        "prep.leto"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q052",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6698642983464039,
+      "top10": [
+        "bv.eligibility",
+        "pro.eligibility",
+        "bv.benefits",
+        "prep.practicum",
+        "pro.overview",
+        "bv.name_and_strategy",
+        "program.nano_protein",
+        "program.nto_chemistry",
+        "program.nano2026",
+        "bv.team"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q053",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6047730943582187,
+      "top10": [
+        "bv.team",
+        "program.nano2026",
+        "prep.leto",
+        "criterion.admission",
+        "pro.trajectory",
+        "bv.program",
+        "pro.eligibility",
+        "guide.project_ready",
+        "prep.practicum",
+        "prep.mentor_support"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q054",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6360236038795906,
+      "top10": [
+        "bv.quality",
+        "pro.application",
+        "bv.team",
+        "bv.registration",
+        "guide.project_ready",
+        "bv.test",
+        "criterion.admission",
+        "pro.eligibility",
+        "pro.semifinal",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q055",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6411318041922963,
+      "top10": [
+        "bv.defense",
+        "bv.test_format",
+        "bv.registration",
+        "prep.december",
+        "criterion.admission",
+        "bv.experts_directory",
+        "bv.application",
+        "bv.qualifying",
+        "bv.team",
+        "criterion.score"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q056",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6454279832968367,
+      "top10": [
+        "bv.registration",
+        "prep.practicum",
+        "bv.stages",
+        "prep.leto",
+        "bv.timeline_2026",
+        "program.nano_protein",
+        "guide.overview",
+        "program.it_intro",
+        "prep.channel",
+        "guide.coordinator"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q057",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6402161306538124,
+      "top10": [
+        "bv.test_format",
+        "bv.regional_final",
+        "pro.overview",
+        "guide.compare",
+        "bv.timeline_2026",
+        "bv.nso.overview",
+        "bv.stages",
+        "guide.coordinator",
+        "prep.practicum",
+        "bv.test"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q058",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6221186574383603,
+      "top10": [
+        "prep.mentor_support",
+        "guide.project_ready",
+        "prep.practicum",
+        "bv.experts_directory",
+        "bv.nso.overview",
+        "guide.coordinator",
+        "guide.overview",
+        "prep.roadmap",
+        "program.cog_course",
+        "bv.team"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q059",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6544892636297448,
+      "top10": [
+        "bv.timeline_2026",
+        "bv.registration",
+        "bv.stages",
+        "pro.application",
+        "prep.dec2026",
+        "bv.qualifying",
+        "pro.season2026",
+        "bv.test",
+        "pro.semifinal",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q060",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6346011508526503,
+      "top10": [
+        "bv.registration",
+        "bv.test_format",
+        "dir.space",
+        "dir.neuro",
+        "bv.test",
+        "dir.cog",
+        "guide.project_ready",
+        "dir.nano",
+        "prep.practicum",
+        "dir.agro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q061",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6364605902085454,
+      "top10": [
+        "bv.test",
+        "bv.experts_directory",
+        "bv.test_profiles",
+        "dir.cog",
+        "dir.energy",
+        "dir.ai",
+        "dir.agro",
+        "dir.space",
+        "bv.test_format",
+        "dir.gen"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q062",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6666403412107282,
+      "top10": [
+        "dir.ai",
+        "dir.cog",
+        "dir.prod",
+        "dir.transport",
+        "dir.neuro",
+        "dir.space",
+        "prep.test_plan",
+        "criterion.applied_example",
+        "bv.test",
+        "dir.nano"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q063",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6381920883101811,
+      "top10": [
+        "bv.test",
+        "prep.test_plan",
+        "bv.test_format",
+        "bv.eligibility",
+        "bv.experts_directory",
+        "criterion.score",
+        "bv.test_profiles",
+        "dir.ai",
+        "dir.cog",
+        "program.cog_course"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q064",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6355377359556655,
+      "top10": [
+        "bv.test_format",
+        "prep.december",
+        "bv.defense",
+        "prep.test_plan",
+        "bv.experts",
+        "pro.preparation",
+        "program.agro_intensive",
+        "prep.roadmap",
+        "prep.mentor_support",
+        "pro.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q065",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6265369617225364,
+      "top10": [
+        "bv.team",
+        "prep.december",
+        "criterion.applied_example",
+        "guide.project_ready",
+        "dir.ai",
+        "bv.national_final",
+        "bv.quality",
+        "bv.scientific_program",
+        "bv.test",
+        "prep.practicum"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q066",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6354198854031419,
+      "top10": [
+        "bv.test",
+        "bv.national_final",
+        "criterion.score",
+        "bv.stages",
+        "prep.practicum",
+        "pro.criteria",
+        "bv.test_format",
+        "dir.ai",
+        "criterion.applied",
+        "criterion.applied_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q067",
+      "split": "test",
+      "answer_status": "needs_clarification",
+      "top_score": 0.6641447938085594,
+      "top10": [
+        "dir.neuro",
+        "program.neuro",
+        "dir.agro",
+        "dir.gen",
+        "program.bio_school",
+        "prep.dec2026",
+        "program.nano_protein",
+        "dir.eco",
+        "dir.ai",
+        "program.agro_intensive"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q068",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6593922636280137,
+      "top10": [
+        "bv.test",
+        "bv.test_format",
+        "bv.national_final",
+        "bv.stages",
+        "guide.coordinator",
+        "bv.qualifying",
+        "pro.eligibility",
+        "bv.benefits",
+        "bv.registration",
+        "bv.scientific_program"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q069",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6495593043594471,
+      "top10": [
+        "bv.defense",
+        "dir.nano",
+        "program.nto_chemistry",
+        "prep.channel",
+        "prep.december",
+        "dir.ai",
+        "dir.cog",
+        "guide.overview",
+        "dir.space",
+        "dir.neuro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q070",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.6323302551335592,
+      "top10": [
+        "bv.test_format",
+        "bv.name_and_strategy",
+        "pro.overview",
+        "bv.test_profiles",
+        "dir.ai",
+        "dir.nano",
+        "prep.mentor_support",
+        "prep.mentor_conference",
+        "prep.practicum",
+        "guide.project"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q071",
+      "split": "dev",
+      "answer_status": "no_evidence",
+      "top_score": 0.6135260886928308,
+      "top10": [
+        "guide.project",
+        "guide.project_ready",
+        "pro.trajectory",
+        "criterion.score",
+        "prep.leto",
+        "bv.defense",
+        "prep.test_plan",
+        "bv.test_format",
+        "pro.semifinal",
+        "dir.cog"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q072",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6194764311934167,
+      "top10": [
+        "prep.channel",
+        "guide.project_ready",
+        "bv.defense",
+        "bv.experts_directory",
+        "prep.practicum",
+        "guide.coordinator",
+        "prep.mentor_support",
+        "bv.qualifying",
+        "guide.overview",
+        "prep.roadmap"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q073",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.625562110477561,
+      "top10": [
+        "guide.project_ready",
+        "pro.preparation",
+        "bv.registration",
+        "prep.leto",
+        "bv.team",
+        "prep.mentor_support",
+        "bv.national_final",
+        "bv.defense",
+        "criterion.applied_example",
+        "dir.space"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q074",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6447031876393572,
+      "top10": [
+        "prep.mentor_support",
+        "prep.practicum",
+        "prep.roadmap",
+        "bv.experts_directory",
+        "guide.overview",
+        "guide.project_ready",
+        "prep.channel",
+        "bv.nso.overview",
+        "bv.experts",
+        "program.nto_chemistry"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q075",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6376831563869156,
+      "top10": [
+        "prep.december",
+        "guide.project",
+        "prep.leto",
+        "guide.project_ready",
+        "prep.mentor_support",
+        "prep.mentor_conference",
+        "bv.registration",
+        "pro.application",
+        "program.med",
+        "program.it_intro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q076",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6372066801137886,
+      "top10": [
+        "guide.project",
+        "dir.ai",
+        "dir.space",
+        "bv.experts_directory",
+        "dir.agro",
+        "dir.neuro",
+        "dir.transport",
+        "dir.cog",
+        "program.neuro",
+        "bv.experts"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q077",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6410905183757267,
+      "top10": [
+        "criterion.research",
+        "bv.national_final",
+        "criterion.score",
+        "criterion.applied_example",
+        "bv.qualifying",
+        "bv.experts",
+        "bv.defense",
+        "guide.project_ready",
+        "pro.semifinal",
+        "pro.criteria"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q078",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6182443026329318,
+      "top10": [
+        "bv.defense",
+        "bv.application",
+        "prep.dec2026",
+        "criterion.research_example",
+        "pro.semifinal",
+        "bv.registration",
+        "guide.project_ready",
+        "prep.december",
+        "pro.application",
+        "bv.qualifying"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q079",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6118181792689763,
+      "top10": [
+        "guide.project_ready",
+        "bv.qualifying",
+        "bv.registration",
+        "criterion.applied_example",
+        "bv.defense",
+        "pro.criteria",
+        "bv.team",
+        "bv.test_format",
+        "bv.stages",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q080",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6304228240222147,
+      "top10": [
+        "criterion.applied_example",
+        "bv.national_final",
+        "bv.team",
+        "guide.project_ready",
+        "pro.overview",
+        "bv.qualifying",
+        "bv.benefits",
+        "bv.defense",
+        "prep.december",
+        "bv.stages"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q081",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6340764385165318,
+      "top10": [
+        "prep.december",
+        "pro.preparation",
+        "guide.project_ready",
+        "prep.dec2026",
+        "prep.mentor_support",
+        "prep.channel",
+        "bv.registration",
+        "bv.experts",
+        "bv.defense",
+        "guide.coordinator"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q082",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6500107238471062,
+      "top10": [
+        "prep.practicum",
+        "program.physics",
+        "program.nano2026",
+        "program.agro_intensive",
+        "program.nano_protein",
+        "bv.eligibility",
+        "prep.dec2026",
+        "dir.transport",
+        "guide.project_ready",
+        "pro.semifinal"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q083",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6406149705764259,
+      "top10": [
+        "pro.criteria",
+        "bv.defense",
+        "bv.qualifying",
+        "criterion.research_example",
+        "guide.project",
+        "criterion.applied",
+        "dir.cog",
+        "criterion.applied_example",
+        "criterion.research",
+        "bv.experts"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q084",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6557073863460985,
+      "top10": [
+        "criterion.applied_example",
+        "criterion.research_example",
+        "dir.space",
+        "dir.neuro",
+        "dir.prod",
+        "bv.benefits",
+        "criterion.research",
+        "bv.quality",
+        "bv.goals",
+        "program.physics"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q085",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6031639415144149,
+      "top10": [
+        "bv.benefits",
+        "pro.criteria",
+        "bv.national_final",
+        "bv.overview",
+        "bv.quality",
+        "bv.team",
+        "guide.project",
+        "bv.application",
+        "pro.semifinal",
+        "bv.defense"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q086",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6284483964849261,
+      "top10": [
+        "criterion.research",
+        "criterion.score",
+        "guide.project",
+        "pro.criteria",
+        "criterion.applied_example",
+        "guide.project_ready",
+        "criterion.applied",
+        "criterion.research_example",
+        "dir.ai",
+        "dir.agro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q087",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6395619250921109,
+      "top10": [
+        "bv.name_and_strategy",
+        "criterion.research_example",
+        "bv.goals",
+        "bv.scientific_program",
+        "prep.start",
+        "prep.practicum",
+        "bv.overview",
+        "dir.nano",
+        "prep.leto",
+        "program.bio_school"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q088",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.625239630139917,
+      "top10": [
+        "guide.project_ready",
+        "criterion.research_example",
+        "criterion.applied_example",
+        "criterion.applied",
+        "guide.project",
+        "criterion.research",
+        "dir.nano",
+        "bv.defense",
+        "bv.application",
+        "bv.test_format"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q089",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6329027205520534,
+      "top10": [
+        "criterion.applied_example",
+        "pro.criteria",
+        "bv.defense",
+        "guide.project",
+        "dir.neuro",
+        "criterion.research_example",
+        "bv.team",
+        "bv.test_format",
+        "guide.project_ready",
+        "program.neuro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q090",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6393317743601599,
+      "top10": [
+        "guide.project_ready",
+        "prep.practicum",
+        "program.cog_course",
+        "criterion.applied_example",
+        "criterion.research_example",
+        "program.nano2026",
+        "bv.national_final",
+        "program.agro_intensive",
+        "criterion.research",
+        "criterion.score"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q091",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6382979095819498,
+      "top10": [
+        "bv.team",
+        "bv.overview",
+        "prep.mentor_support",
+        "bv.nso.overview",
+        "criterion.research_example",
+        "bv.goals",
+        "bv.program",
+        "bv.scientific_program",
+        "pro.trajectory",
+        "pro.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q092",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6343386942748689,
+      "top10": [
+        "bv.team",
+        "criterion.applied",
+        "bv.national_final",
+        "criterion.applied_example",
+        "guide.project_ready",
+        "criterion.research",
+        "criterion.score",
+        "bv.qualifying",
+        "bv.stages",
+        "pro.criteria"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q093",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6528453764360881,
+      "top10": [
+        "criterion.admission",
+        "bv.quality",
+        "bv.application",
+        "bv.team",
+        "bv.test_format",
+        "dir.space",
+        "bv.defense",
+        "pro.eligibility",
+        "pro.trajectory",
+        "pro.application"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q094",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.641491954776334,
+      "top10": [
+        "bv.stages",
+        "bv.benefits",
+        "bv.test",
+        "bv.national_final",
+        "pro.criteria",
+        "pro.semifinal",
+        "pro.season2026",
+        "bv.registration",
+        "prep.test_plan",
+        "bv.test_format"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q095",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6227728902276471,
+      "top10": [
+        "pro.criteria",
+        "bv.benefits",
+        "criterion.research",
+        "criterion.applied_example",
+        "criterion.admission",
+        "criterion.research_example",
+        "guide.compare",
+        "criterion.score",
+        "dir.agro",
+        "bv.test_profiles"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q096",
+      "split": "test",
+      "answer_status": "no_evidence",
+      "top_score": 0.6372663307115144,
+      "top10": [
+        "bv.experts_directory",
+        "bv.experts",
+        "bv.national_final",
+        "bv.quality",
+        "prep.practicum",
+        "prep.mentor_conference",
+        "dir.space",
+        "dir.ai",
+        "dir.transport",
+        "pro.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q097",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6380799868402967,
+      "top10": [
+        "criterion.applied",
+        "criterion.applied_example",
+        "guide.project",
+        "pro.criteria",
+        "guide.project_ready",
+        "criterion.score",
+        "program.it_intro",
+        "bv.defense",
+        "bv.qualifying",
+        "criterion.research_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q098",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6505706194826537,
+      "top10": [
+        "guide.project",
+        "dir.cog",
+        "prep.leto",
+        "pro.trajectory",
+        "prep.start",
+        "program.nano_protein",
+        "guide.coordinator",
+        "bv.experts",
+        "prep.mentor_support",
+        "prep.channel"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q099",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6494034038589315,
+      "top10": [
+        "pro.overview",
+        "guide.compare",
+        "bv.scientific_program",
+        "bv.overview",
+        "bv.name_and_strategy",
+        "guide.project",
+        "bv.nso.overview",
+        "bv.goals",
+        "bv.eligibility",
+        "bv.program"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q100",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6530348308428681,
+      "top10": [
+        "guide.project",
+        "guide.project_ready",
+        "criterion.applied_example",
+        "prep.leto",
+        "bv.application",
+        "bv.goals",
+        "criterion.applied",
+        "prep.start",
+        "program.it_intro",
+        "bv.name_and_strategy"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q101",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6343478296295602,
+      "top10": [
+        "guide.project",
+        "pro.directions",
+        "prep.leto",
+        "guide.project_ready",
+        "bv.registration",
+        "criterion.research_example",
+        "dir.nano",
+        "bv.quality",
+        "dir.ai",
+        "dir.neuro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q102",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6130846856776863,
+      "top10": [
+        "bv.quality",
+        "guide.project",
+        "criterion.applied_example",
+        "criterion.research_example",
+        "guide.project_ready",
+        "pro.criteria",
+        "bv.team",
+        "criterion.admission",
+        "bv.defense",
+        "program.cog_course"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q103",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6425979926365373,
+      "top10": [
+        "dir.ai",
+        "criterion.research_example",
+        "criterion.score",
+        "program.it_python",
+        "criterion.applied_example",
+        "program.it_robotics",
+        "guide.project_ready",
+        "bv.team",
+        "program.it_intro",
+        "criterion.applied"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q104",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6455220094994619,
+      "top10": [
+        "criterion.applied_example",
+        "criterion.applied",
+        "guide.project_ready",
+        "criterion.admission",
+        "bv.defense",
+        "pro.criteria",
+        "criterion.research_example",
+        "guide.project",
+        "pro.trajectory",
+        "bv.team"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q105",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6468562307170564,
+      "top10": [
+        "guide.project",
+        "prep.practicum",
+        "dir.neuro",
+        "program.neuro",
+        "dir.ai",
+        "program.agro_intensive",
+        "bv.defense",
+        "dir.cog",
+        "guide.project_ready",
+        "program.physics"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q106",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6303569673801277,
+      "top10": [
+        "prep.practicum",
+        "guide.project_ready",
+        "bv.test_format",
+        "criterion.score",
+        "criterion.applied_example",
+        "program.agro_intensive",
+        "bv.quality",
+        "criterion.research_example",
+        "pro.criteria",
+        "bv.defense"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q107",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6223944987370071,
+      "top10": [
+        "guide.project_ready",
+        "program.cog_course",
+        "criterion.research_example",
+        "criterion.applied_example",
+        "program.bio_school",
+        "guide.project",
+        "criterion.admission",
+        "bv.team",
+        "criterion.score",
+        "prep.practicum"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q108",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6562622198648568,
+      "top10": [
+        "criterion.applied_example",
+        "criterion.applied",
+        "bv.defense",
+        "guide.project_ready",
+        "guide.project",
+        "bv.registration",
+        "pro.criteria",
+        "dir.prod",
+        "bv.qualifying",
+        "pro.trajectory"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q109",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.618920235200423,
+      "top10": [
+        "criterion.admission",
+        "criterion.applied",
+        "bv.registration",
+        "guide.project_ready",
+        "bv.regional_final",
+        "criterion.applied_example",
+        "prep.leto",
+        "bv.team",
+        "bv.nso.overview",
+        "guide.project"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q110",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6305876785497602,
+      "top10": [
+        "criterion.applied_example",
+        "guide.project_ready",
+        "criterion.applied",
+        "bv.team",
+        "program.it_robotics",
+        "pro.criteria",
+        "bv.quality",
+        "guide.project",
+        "bv.test_format",
+        "dir.ai"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q111",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6319092432980818,
+      "top10": [
+        "guide.project_ready",
+        "criterion.applied_example",
+        "prep.practicum",
+        "prep.december",
+        "bv.quality",
+        "program.agro_intensive",
+        "program.physics",
+        "pro.preparation",
+        "pro.criteria",
+        "criterion.research_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q112",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6587208641271078,
+      "top10": [
+        "bv.registration",
+        "guide.project_ready",
+        "pro.application",
+        "guide.project",
+        "prep.spring",
+        "pro.semifinal",
+        "bv.national_final",
+        "criterion.score",
+        "criterion.applied",
+        "bv.defense"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q113",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6321980998105764,
+      "top10": [
+        "criterion.admission",
+        "bv.application",
+        "bv.test_format",
+        "bv.team",
+        "criterion.score",
+        "bv.national_final",
+        "pro.preparation",
+        "pro.criteria",
+        "program.nano_protein",
+        "pro.application"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q114",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.611366990503361,
+      "top10": [
+        "criterion.research",
+        "bv.test_format",
+        "criterion.admission",
+        "guide.project_ready",
+        "bv.qualifying",
+        "program.cog_course",
+        "bv.experts_directory",
+        "bv.overview",
+        "program.agro_intensive",
+        "bv.national_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q115",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.6385074600629724,
+      "top10": [
+        "bv.defense",
+        "criterion.score",
+        "bv.application",
+        "pro.criteria",
+        "criterion.applied_example",
+        "bv.team",
+        "prep.channel",
+        "prep.mentor_conference",
+        "prep.dec2026",
+        "bv.registration"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q116",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6323201753092228,
+      "top10": [
+        "criterion.admission",
+        "pro.semifinal",
+        "criterion.score",
+        "pro.season2026",
+        "pro.criteria",
+        "program.nano_protein",
+        "bv.test_format",
+        "guide.project_ready",
+        "pro.application",
+        "bv.application"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q117",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6210370207188952,
+      "top10": [
+        "criterion.admission",
+        "bv.test_format",
+        "pro.eligibility",
+        "criterion.score",
+        "bv.national_final",
+        "bv.quality",
+        "bv.benefits",
+        "pro.application",
+        "bv.stages",
+        "program.nano_protein"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q118",
+      "split": "dev",
+      "answer_status": "partial",
+      "top_score": 0.6200007004720658,
+      "top10": [
+        "bv.defense",
+        "bv.application",
+        "prep.dec2026",
+        "dir.ai",
+        "program.nano_protein",
+        "criterion.applied_example",
+        "bv.test_format",
+        "prep.leto",
+        "bv.experts_directory",
+        "program.bio_info"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q119",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6357556092284763,
+      "top10": [
+        "bv.application",
+        "criterion.admission",
+        "bv.experts_directory",
+        "bv.defense",
+        "criterion.score",
+        "pro.application",
+        "criterion.research_example",
+        "dir.nano",
+        "pro.semifinal",
+        "bv.registration"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q120",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6763811918165662,
+      "top10": [
+        "bv.application",
+        "bv.defense",
+        "prep.dec2026",
+        "pro.semifinal",
+        "prep.december",
+        "pro.application",
+        "bv.qualifying",
+        "bv.registration",
+        "bv.test_format",
+        "program.it_intro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q121",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.643254066115032,
+      "top10": [
+        "criterion.applied_example",
+        "bv.defense",
+        "prep.dec2026",
+        "program.geo",
+        "bv.application",
+        "bv.registration",
+        "program.neuro",
+        "dir.space",
+        "prep.channel",
+        "prep.mentor_support"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q122",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6319885090507247,
+      "top10": [
+        "bv.application",
+        "bv.defense",
+        "prep.dec2026",
+        "criterion.score",
+        "prep.december",
+        "bv.team",
+        "bv.registration",
+        "criterion.admission",
+        "pro.criteria",
+        "pro.semifinal"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q123",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6887526408120007,
+      "top10": [
+        "bv.timeline_2026",
+        "bv.test_format",
+        "prep.practicum",
+        "guide.coordinator",
+        "bv.regional_final",
+        "bv.qualifying",
+        "bv.directions_it",
+        "prep.roadmap",
+        "guide.compare",
+        "bv.registration"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q124",
+      "split": "test",
+      "answer_status": "partial",
+      "top_score": 0.6353993947993839,
+      "top10": [
+        "pro.semifinal",
+        "bv.benefits",
+        "bv.test",
+        "bv.national_final",
+        "bv.qualifying",
+        "pro.criteria",
+        "bv.stages",
+        "criterion.score",
+        "bv.test_format",
+        "prep.channel"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q125",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6164215230121236,
+      "top10": [
+        "pro.semifinal",
+        "bv.stages",
+        "pro.trajectory",
+        "bv.team",
+        "bv.national_final",
+        "bv.test_format",
+        "criterion.research_example",
+        "prep.practicum",
+        "pro.application",
+        "bv.benefits"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q126",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.620102807384161,
+      "top10": [
+        "program.industry",
+        "prep.leto",
+        "pro.eligibility",
+        "criterion.admission",
+        "prep.test_plan",
+        "bv.test_format",
+        "dir.ai",
+        "dir.space",
+        "bv.experts_directory",
+        "pro.application"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q127",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6427339471619848,
+      "top10": [
+        "bv.experts_directory",
+        "bv.application",
+        "criterion.score",
+        "prep.channel",
+        "bv.test_format",
+        "bv.registration",
+        "bv.team",
+        "guide.coordinator",
+        "prep.dec2026",
+        "criterion.research_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q128",
+      "split": "test",
+      "answer_status": "needs_clarification",
+      "top_score": 0.6146036204825533,
+      "top10": [
+        "guide.project_ready",
+        "bv.defense",
+        "bv.team",
+        "criterion.applied_example",
+        "criterion.applied",
+        "criterion.research",
+        "bv.application",
+        "pro.criteria",
+        "bv.qualifying",
+        "criterion.research_example"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q129",
+      "split": "test",
+      "answer_status": "needs_clarification",
+      "top_score": 0.6371416053738927,
+      "top10": [
+        "guide.project",
+        "prep.leto",
+        "dir.nano",
+        "program.neuro",
+        "dir.transport",
+        "dir.space",
+        "dir.neuro",
+        "dir.cog",
+        "dir.eco",
+        "program.it_intro"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q130",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6331376783179954,
+      "top10": [
+        "bv.registration",
+        "bv.stages",
+        "prep.dec2026",
+        "pro.application",
+        "bv.application",
+        "bv.team",
+        "bv.qualifying",
+        "bv.experts_directory",
+        "pro.preparation",
+        "prep.channel"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q131",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6357204467053938,
+      "top10": [
+        "guide.coordinator",
+        "prep.channel",
+        "guide.project_ready",
+        "guide.project",
+        "bv.registration",
+        "prep.december",
+        "bv.defense",
+        "prep.mentor_support",
+        "bv.experts",
+        "bv.test_format"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q132",
+      "split": "test",
+      "answer_status": "no_evidence",
+      "top_score": 0.6158914869206299,
+      "top10": [
+        "guide.project_ready",
+        "bv.defense",
+        "dir.ai",
+        "dir.cog",
+        "criterion.applied_example",
+        "criterion.research_example",
+        "pro.directions",
+        "bv.registration",
+        "pro.application",
+        "criterion.score"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q133",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6720221912571687,
+      "top10": [
+        "pro.trajectory",
+        "pro.eligibility",
+        "pro.directions",
+        "prep.practicum",
+        "pro.overview",
+        "bv.team",
+        "guide.project",
+        "guide.compare",
+        "pro.preparation",
+        "program.nano2026"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q134",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.69825776627573,
+      "top10": [
+        "bv.eligibility",
+        "guide.compare",
+        "pro.eligibility",
+        "pro.overview",
+        "prep.dec2026",
+        "pro.trajectory",
+        "pro.application",
+        "bv.stages",
+        "bv.test",
+        "program.nano_protein"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q135",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6748863136453327,
+      "top10": [
+        "pro.trajectory",
+        "program.it_robotics",
+        "pro.directions",
+        "dir.transport",
+        "dir.neuro",
+        "dir.prod",
+        "program.transport",
+        "program.nto_physics",
+        "program.industry",
+        "bv.test_profiles"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q136",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.7128706793066732,
+      "top10": [
+        "pro.application",
+        "prep.dec2026",
+        "pro.preparation",
+        "pro.trajectory",
+        "guide.project",
+        "pro.criteria",
+        "bv.registration",
+        "criterion.admission",
+        "bv.team",
+        "prep.leto"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q137",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.707140801203192,
+      "top10": [
+        "pro.semifinal",
+        "pro.preparation",
+        "pro.criteria",
+        "pro.eligibility",
+        "pro.season2026",
+        "prep.mentor",
+        "prep.mentor_conference",
+        "bv.test_profiles",
+        "pro.application",
+        "prep.spring"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q138",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6881264972878751,
+      "top10": [
+        "pro.criteria",
+        "pro.season2026",
+        "pro.semifinal",
+        "bv.national_final",
+        "bv.program",
+        "pro.overview",
+        "bv.scientific_program",
+        "pro.preparation",
+        "criterion.admission",
+        "bv.regional_final"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q139",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6728658956150083,
+      "top10": [
+        "prep.dec2026",
+        "bv.timeline_2026",
+        "pro.season2026",
+        "pro.application",
+        "program.nano2026",
+        "pro.overview",
+        "program.industry",
+        "bv.test_profiles",
+        "pro.eligibility",
+        "bv.program"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q140",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.715026387097082,
+      "top10": [
+        "pro.semifinal",
+        "pro.season2026",
+        "pro.preparation",
+        "pro.criteria",
+        "bv.regional_final",
+        "prep.dec2026",
+        "prep.spring",
+        "bv.test_format",
+        "program.it_ai",
+        "pro.application"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q141",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.7024184275069079,
+      "top10": [
+        "program.nano2026",
+        "dir.nano",
+        "prep.dec2026",
+        "bv.test_profiles",
+        "program.chemistry",
+        "program.nto_chemistry",
+        "program.industry",
+        "bv.registration",
+        "pro.trajectory",
+        "prep.practicum"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q142",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.7065271137094151,
+      "top10": [
+        "dir.ai",
+        "program.it_ai",
+        "program.it_robotics",
+        "prep.roadmap",
+        "bv.experts_directory",
+        "criterion.applied_example",
+        "program.it_python",
+        "prep.mentor_support",
+        "guide.overview",
+        "program.transport"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q143",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.7163353814607234,
+      "top10": [
+        "program.it_python",
+        "guide.overview",
+        "prep.roadmap",
+        "program.geo",
+        "dir.ai",
+        "program.nto_chemistry",
+        "program.transport",
+        "program.it_ai",
+        "program.astronomy",
+        "dir.space"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q144",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.69041952464705,
+      "top10": [
+        "prep.practicum",
+        "prep.mentor_support",
+        "prep.roadmap",
+        "program.bio_school",
+        "guide.overview",
+        "dir.agro",
+        "prep.channel",
+        "guide.project_ready",
+        "program.nto_chemistry",
+        "dir.gen"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q145",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6685429743561053,
+      "top10": [
+        "program.ecology",
+        "prep.mentor_support",
+        "prep.practicum",
+        "dir.agro",
+        "program.nto_chemistry",
+        "prep.channel",
+        "prep.roadmap",
+        "dir.eco",
+        "guide.overview",
+        "dir.nano"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q146",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.6697184488837054,
+      "top10": [
+        "program.neuro",
+        "program.production_3d",
+        "dir.prod",
+        "dir.transport",
+        "program.it_robotics",
+        "bv.test_profiles",
+        "dir.neuro",
+        "dir.ai",
+        "pro.directions",
+        "program.transport"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q147",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.722919582405553,
+      "top10": [
+        "program.space",
+        "program.sys_space",
+        "program.astronomy",
+        "dir.space",
+        "program.nto_physics",
+        "prep.start",
+        "bv.nso.overview",
+        "program.transport",
+        "program.nto_chemistry",
+        "guide.overview"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q148",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.7231679329658396,
+      "top10": [
+        "program.energy",
+        "dir.energy",
+        "program.industry",
+        "program.nto_chemistry",
+        "program.nto_physics",
+        "prep.dec2026",
+        "program.nano2026",
+        "guide.overview",
+        "program.space",
+        "prep.roadmap"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q149",
+      "split": "dev",
+      "answer_status": "answerable",
+      "top_score": 0.7001729761743234,
+      "top10": [
+        "prep.mentor",
+        "prep.mentor_support",
+        "prep.mentor_conference",
+        "guide.overview",
+        "bv.nso.overview",
+        "prep.roadmap",
+        "pro.overview",
+        "bv.team",
+        "prep.leto",
+        "pro.trajectory"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    },
+    {
+      "question_id": "q150",
+      "split": "test",
+      "answer_status": "answerable",
+      "top_score": 0.6719645736719261,
+      "top10": [
+        "program.neuro",
+        "program.cog_course",
+        "program.med",
+        "dir.cog",
+        "dir.neuro",
+        "dir.gen",
+        "bv.experts_directory",
+        "program.nto_chemistry",
+        "prep.roadmap",
+        "program.industry"
+      ],
+      "matches_full": true,
+      "matches_quantization": true
+    }
+  ]
+}

@@ -3,141 +3,20 @@ import csv
 import hashlib
 import json
 import math
-import re
 import time
+import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from corpus import load_cards
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MODELS = {
-    "minilm": ("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-               "e8f8c211226b894fcb81acc59f3b34ba3efd5f42", 128),
-    "e5": ("intfloat/multilingual-e5-small",
-           "614241f622f53c4eeff9890bdc4f31cfecc418b3", 512),
-    "reranker": ("cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
-                 "1427fd652930e4ba29e8149678df786c240d8825", 512),
-}
-
-
-def clean(text):
-    # The complete cards (including original sources) remain available for citations.
-    text = re.sub(r"(?m)^(?:Источник|Источники|Дополнительно):.*$", "", text)
-    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
-    text = re.sub(r"https?://\S+", "", text)
-    return text.strip()
-
-
-def tokens(text):
-    return re.findall(r"(?u)\b[\w]+\b", text.lower().replace("ё", "е"))
-
-
-class BM25:
-    def __init__(self, texts, k1=1.5, b=0.75):
-        self.counters = [Counter(tokens(t)) for t in texts]
-        self.lengths = np.array([sum(c.values()) for c in self.counters])
-        self.mean = self.lengths.mean()
-        df = Counter(term for c in self.counters for term in c)
-        n = len(texts)
-        self.idf = {term: math.log(1 + (n-freq+0.5)/(freq+0.5)) for term, freq in df.items()}
-        self.k1, self.b = k1, b
-
-    def score(self, query):
-        out = np.zeros(len(self.counters))
-        norm = self.k1 * (1-self.b+self.b*self.lengths/self.mean)
-        for word in set(tokens(query)):
-            if word not in self.idf:
-                continue
-            freq = np.array([c[word] for c in self.counters])
-            out += self.idf[word] * freq * (self.k1+1)/(freq+norm)
-        return out
-
-
-class Encoder:
-    def __init__(self, name, directory, threads):
-        import onnxruntime as ort
-        from tokenizers import Tokenizer
-        self.name = name
-        self.limit = MODELS[name][2]
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = threads
-        options.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(str(directory/name/"model.onnx"), options,
-                                            providers=["CPUExecutionProvider"])
-        self.tokenizer = Tokenizer.from_file(str(directory/name/"tokenizer.json"))
-        self.tokenizer.enable_truncation(max_length=self.limit)
-        self.tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
-        self.inputs = {x.name for x in self.session.get_inputs()}
-
-    def run(self, texts):
-        enc = self.tokenizer.encode_batch(texts)
-        mask = np.array([x.attention_mask for x in enc], dtype=np.int64)
-        values = {
-            "input_ids": np.array([x.ids for x in enc], dtype=np.int64),
-            "attention_mask": mask,
-            "token_type_ids": np.array([x.type_ids for x in enc], dtype=np.int64),
-        }
-        output = self.session.run(None, {k: v for k, v in values.items() if k in self.inputs})[0]
-        return output, mask
-
-    def prepare(self, text, is_query=False):
-        if self.name == "e5":
-            return ("query: " if is_query else "passage: ") + text
-        return text
-
-    def embedding(self, texts, is_query=False, batch=8):
-        out = []
-        texts = [self.prepare(t, is_query) for t in texts]
-        for i in range(0, len(texts), batch):
-            hidden, mask = self.run(texts[i:i+batch])
-            pooled = (hidden * mask[:, :, None]).sum(1) / mask.sum(1)[:, None]
-            norms = np.linalg.norm(pooled, axis=1, keepdims=True)
-            out.append((pooled/np.maximum(norms, 1e-12)).astype(np.float32))
-        return np.vstack(out)
-
-    def corpus_truncation(self, texts):
-        self.tokenizer.no_truncation()
-        self.tokenizer.no_padding()
-        lengths = [len(self.tokenizer.encode(self.prepare(t)).ids) for t in texts]
-        self.tokenizer.enable_truncation(max_length=self.limit)
-        self.tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
-        return {"max_length": self.limit, "truncated_cards": sum(x>self.limit for x in lengths),
-                "median_tokens": float(np.median(lengths)), "max_tokens": max(lengths)}
-
-    def rerank(self, query, texts):
-        scores = []
-        # Cross-encoder sees the query and passage together, unlike the bi-encoder.
-        for start in range(0, len(texts), 8):
-            out, _ = self.run([(query, text) for text in texts[start:start+8]])
-            scores.extend(np.asarray(out).reshape(-1).tolist())
-        assert len(scores) == len(texts)
-        return np.array(scores)
-
-
-def original_keyword(query, cards, bodies):
-    def tokenize(text):
-        return set(re.findall(r"[a-zа-яё0-9]{2,}", text.lower()))
-    q = tokenize(query)
-    if not q:
-        return np.zeros(len(cards))
-    return np.array([0.6*len(q & tokenize(c["title"]))/len(q)
-                     +0.4*len(q & tokenize(body))/len(q) for c, body in zip(cards, bodies)])
-
-
-def rank(scores, ids):
-    return sorted(range(len(ids)), key=lambda i: (-float(scores[i]), ids[i]))
-
-
-def rrf(a, b, n, k=60):
-    out = np.zeros(n)
-    for ordering in (a, b):
-        for j, i in enumerate(ordering, 1):
-            out[i] += 1/(k+j)
-    return out
+sys.path.insert(0, str(ROOT / "app"))
+from retrieval.corpus import load_cards, clean, index_text
+from retrieval.encoder import MODELS, Encoder
+from retrieval.lexical import BM25, original_keyword, lexical_vectorizer, tfidf_scores
+from retrieval.scoring import rank, rrf, hybrid_scores
 
 
 def evaluate_ranking(order, q, ids):
@@ -174,14 +53,14 @@ def main():
     cards = load_cards(args.kb)
     ids = [c["id"] for c in cards]
     bodies = [clean(c["text"]) for c in cards]
-    texts = [f"{c['title']}\n{b}" for c, b in zip(cards, bodies)]
+    texts = [index_text(c) for c in cards]
     rows = [json.loads(l) for l in args.dataset.read_text(encoding="utf-8").splitlines()]
     queries = [q for q in rows if q["split"] == args.split]
     assert all(set(q["relevance"]) <= set(ids) for q in queries)
 
     # No ID pins, metadata filtering, query expansion, or LLM generation.
     bm25 = BM25(texts)
-    tfidf = TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), sublinear_tf=True)
+    tfidf = lexical_vectorizer()
     sparse_matrix = tfidf.fit_transform(texts)
     encoders, matrices, truncation = {}, {}, {}
     if not args.lexical_only:
@@ -208,7 +87,7 @@ def main():
         bm_order = rank(bm, ids)
         times["bm25"] = (time.perf_counter()-start)*1000
         start = time.perf_counter()
-        tf = (sparse_matrix @ tfidf.transform([query]).T).toarray().ravel()
+        tf = tfidf_scores(sparse_matrix, tfidf, query)
         tf_order = rank(tf, ids)
         times["char_tfidf"] = (time.perf_counter()-start)*1000
         rankings = {"bm25": bm_order, "char_tfidf": tf_order}
@@ -227,14 +106,14 @@ def main():
             times[name] = (time.perf_counter()-start)*1000
         if "minilm" in dense:
             start = time.perf_counter()
-            rankings["baseline_minilm_keyword"] = rank(.75*dense["minilm"]+.25*kw, ids)
+            rankings["baseline_minilm_keyword"] = rank(hybrid_scores(dense["minilm"], kw), ids)
             times["baseline_minilm_keyword"] = times["minilm"]+times["keyword_overlap"]+(time.perf_counter()-start)*1000
         if "e5" in dense:
             start = time.perf_counter()
             rankings["e5_bm25_rrf"] = rank(rrf(rankings["e5"], bm_order, len(ids)), ids)
             times["e5_bm25_rrf"] = times["e5"]+times["bm25"]+(time.perf_counter()-start)*1000
             start = time.perf_counter()
-            rankings["e5_char_tfidf"] = rank(.75*dense["e5"]+.25*tf, ids)
+            rankings["e5_char_tfidf"] = rank(hybrid_scores(dense["e5"], tf), ids)
             times["e5_char_tfidf"] = times["e5"]+times["char_tfidf"]+(time.perf_counter()-start)*1000
             if "reranker" in encoders:
                 start = time.perf_counter()

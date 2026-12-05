@@ -25,10 +25,12 @@ from offline_guard import isolate_network
 isolate_network()
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 from evaluate_full import FullEncoder, MODELS
-from evaluate import BM25, clean, rank, evaluate_ranking
+from evaluate import BM25, rank, evaluate_ranking
 from corpus import load_cards
+from retrieval.corpus import index_text
+from retrieval.lexical import lexical_vectorizer, tfidf_scores
+from retrieval.scoring import hybrid_scores
 import onnxruntime as ort
 ort.disable_telemetry_events()
 
@@ -42,7 +44,7 @@ assert sha(args.kb) == "9adebfc8c4a12f37baf08e151a770d348ace12ff0c391028b57ea401
 assert sha(args.dataset) == "8670c845e96bb193ea9deaebafb4e4273edf1705d1a29bf1983e148a3ff926e6"
 cards = load_cards(args.kb)
 ids = [c["id"] for c in cards]
-texts = [f"{c['title']}\n{clean(c['text'])}" for c in cards]
+texts = [index_text(c) for c in cards]
 rows = [json.loads(l) for l in args.dataset.read_text(encoding="utf-8").splitlines()]
 assert len(rows) == 150 and len(cards) == 93
 assert all(set(q["relevance"]) <= set(ids) for q in rows)
@@ -57,7 +59,7 @@ if neural:
     directory = args.model_dir / args.model
     model_files = {p.name:p.stat().st_size for p in directory.glob("model.onnx*") if not p.name.endswith(".part")}
     tokenizer_bytes = (directory/"tokenizer.json").stat().st_size
-    tfidf = TfidfVectorizer(analyzer="char_wb",ngram_range=(3,5),sublinear_tf=True)
+    tfidf = lexical_vectorizer()
     t = time.perf_counter()
     sparse = tfidf.fit_transform(texts)
     lexical_index_s = time.perf_counter()-t
@@ -89,8 +91,8 @@ for i,q in enumerate(rows):
             dense = matrix @ vec
             orders["dense"]=rank(dense,ids)
             timings["dense"].append((time.perf_counter()-start)*1000)
-            sparse_scores=(sparse @ tfidf.transform([query]).T).toarray().ravel()
-            orders["hybrid"]=rank(.75*dense+.25*sparse_scores,ids)
+            sparse_scores=tfidf_scores(sparse, tfidf, query)
+            orders["hybrid"]=rank(hybrid_scores(dense, sparse_scores),ids)
             timings["hybrid"].append((time.perf_counter()-start)*1000)
         else:
             orders["bm25"]=rank(bm25.score(query),ids)

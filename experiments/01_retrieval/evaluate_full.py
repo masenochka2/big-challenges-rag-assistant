@@ -8,17 +8,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-
 from evaluate import MODELS, BM25, Encoder, clean, evaluate_ranking, original_keyword, rank, rrf
+from retrieval.corpus import index_text
+from retrieval.lexical import lexical_vectorizer, tfidf_scores
+from retrieval.scoring import hybrid_scores
 from corpus import load_cards
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MODELS.update({
-    "e5_base": ("intfloat/multilingual-e5-base", "d128750597153bb5987e10b1c3493a34e5a4502a", 512),
-    "e5_large": ("intfloat/multilingual-e5-large", "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3", 512),
-})
 METHODS = [
     "keyword_overlap", "bm25", "char_tfidf", "minilm", "baseline_minilm_keyword",
     "e5", "e5_bm25_rrf", "e5_char_tfidf", "hybrid_reranker",
@@ -29,11 +26,7 @@ METRICS = ["hit@3","hit@5","recall@3","recall@5","recall@10","precision@5",
            "mrr@10","ndcg@5","all_core@5","all_core@10"]
 
 
-class FullEncoder(Encoder):
-    def prepare(self, text, is_query=False):
-        if self.name.startswith("e5"):
-            return ("query: " if is_query else "passage: ") + text
-        return text
+FullEncoder = Encoder
 
 
 def aggregate(results, methods):
@@ -78,7 +71,7 @@ def main():
     cards = load_cards(args.kb)
     ids = [c["id"] for c in cards]
     bodies = [clean(c["text"]) for c in cards]
-    texts = [f"{c['title']}\n{b}" for c, b in zip(cards, bodies)]
+    texts = [index_text(c) for c in cards]
     rows = [json.loads(l) for l in args.dataset.read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 150 and len(ids) == 93
     assert all(set(q["relevance"]) <= set(ids) for q in rows)
@@ -87,7 +80,7 @@ def main():
     # Protocol frozen before evaluating the held-out split.
     # No metadata pins, filtering, query rewriting, or LLM generation.
     bm25 = BM25(texts)
-    tfidf = TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), sublinear_tf=True)
+    tfidf = lexical_vectorizer()
     sparse = tfidf.fit_transform(texts)
     scores = defaultdict(dict)
     timings = defaultdict(dict)
@@ -95,7 +88,7 @@ def main():
     for i, q in enumerate(rows):
         query = q["question"]
         for name, run in (("bm25", lambda: bm25.score(query)),
-                          ("char_tfidf", lambda: (sparse @ tfidf.transform([query]).T).toarray().ravel()),
+                          ("char_tfidf", lambda: tfidf_scores(sparse, tfidf, query)),
                           ("keyword_overlap", lambda: original_keyword(query, cards, bodies))):
             start = time.perf_counter()
             scores[i][name] = run()
@@ -133,7 +126,7 @@ def main():
             ("e5_large_char_tfidf", "e5_large", "char_tfidf"),
         ):
             start = time.perf_counter()
-            o[name] = rank(.75*s[dense]+.25*s[lexical], ids)
+            o[name] = rank(hybrid_scores(s[dense], s[lexical]), ids)
             t[name] = t[dense]+t[lexical]+(time.perf_counter()-start)*1000
         for name, dense in (("e5_bm25_rrf", "e5"), ("e5_large_bm25_rrf", "e5_large")):
             start = time.perf_counter()
